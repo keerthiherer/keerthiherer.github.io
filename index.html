@@ -309,9 +309,9 @@
         section { position: relative; padding: 110px 0; scroll-margin-top: var(--header-h); z-index: 1; }
 
         .about, .gallery, .updates, .projects, .achievements, .contact {
-            background: color-mix(in srgb, var(--bg-secondary) 88%, transparent);
+            background: color-mix(in srgb, var(--bg-secondary) 84%, transparent);
         }
-        .projects, .achievements, .contact { background: color-mix(in srgb, var(--bg-primary) 88%, transparent); }
+        .projects, .achievements, .contact { background: color-mix(in srgb, var(--bg-primary) 84%, transparent); }
 
         .section-title {
             font-size: 40px;
@@ -349,7 +349,7 @@
             background:
                 radial-gradient(circle at 85% 20%, rgba(232,89,12,0.12), transparent 40%),
                 radial-gradient(circle at 15% 85%, rgba(21,128,61,0.10), transparent 40%),
-                color-mix(in srgb, var(--bg-primary) 78%, transparent);
+                color-mix(in srgb, var(--bg-primary) 76%, transparent);
         }
 
         .grid-bg {
@@ -1694,158 +1694,246 @@
 
             // Scene, camera, renderer
             const scene = new THREE.Scene();
-            scene.fog = new THREE.Fog(0x050403, 18, 42);
+            scene.fog = new THREE.Fog(0x0a0806, 30, 80);
 
             const renderer = new THREE.WebGLRenderer({
                 canvas: canvas,
-                alpha: true,
+                alpha: false,
                 antialias: true
             });
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.15;
+            renderer.physicallyCorrectLights = true;
 
-            const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-            camera.position.set(0, 3.5, 11);
+            const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 120);
+            camera.position.set(0, 4, 15);
 
             // Lights
-            scene.add(new THREE.AmbientLight(0x33261c, 0.6));
+            scene.add(new THREE.AmbientLight(0x3a2e22, 0.5));
 
-            const keyLight = new THREE.DirectionalLight(0xfff3e0, 1.1);
-            keyLight.position.set(-4, 8, 6);
+            const keyLight = new THREE.DirectionalLight(0xfff3e0, 1.4);
+            keyLight.position.set(-6, 12, 8);
             keyLight.castShadow = true;
-            keyLight.shadow.mapSize.width = 1024;
-            keyLight.shadow.mapSize.height = 1024;
+            keyLight.shadow.mapSize.width = 2048;
+            keyLight.shadow.mapSize.height = 2048;
+            keyLight.shadow.camera.near = 1;
+            keyLight.shadow.camera.far = 40;
             scene.add(keyLight);
 
+            // Cool blue rim / back light for depth (makes the arm pop & realistic)
+            const rimLight = new THREE.DirectionalLight(0x59b8ff, 1.3);
+            rimLight.position.set(7, 5, -10);
+            scene.add(rimLight);
+
+            // warm fill from the embers
+            const warmFill = new THREE.DirectionalLight(0xff7a3a, 0.8);
+            warmFill.position.set(2, 3, 6);
+            scene.add(warmFill);
+
             // Orange forge glow (point light) — animates as metal heats/throbs
-            const forgeLight = new THREE.PointLight(0xff6b1a, 2.2, 16, 2);
-            forgeLight.position.set(0, 2.2, 0);
+            const forgeLight = new THREE.PointLight(0xff6b1a, 6, 30, 2);
+            forgeLight.position.set(0, 3, 0.4);
             scene.add(forgeLight);
 
-            const emberLight = new THREE.PointLight(0xff4000, 0.9, 10, 2);
+            const emberLight = new THREE.PointLight(0xff4000, 2.2, 18, 2);
             emberLight.position.set(0, 0.6, 0.4);
             scene.add(emberLight);
 
+            // ===== Global scene group (scaled up = bigger forging stage) =====
+            const world = new THREE.Group();
+            world.scale.set(1.9, 1.9, 1.9);
+            scene.add(world);
+
             // ===== Ground =====
             const ground = new THREE.Mesh(
-                new THREE.CircleGeometry(16, 48),
-                new THREE.MeshStandardMaterial({ color: 0x191410, roughness: 0.95, metalness: 0.1 })
+                new THREE.CircleGeometry(20, 60),
+                new THREE.MeshStandardMaterial({ color: 0x1a1512, roughness: 0.92, metalness: 0.15 })
             );
             ground.rotation.x = -Math.PI / 2;
             ground.position.y = 0;
             ground.receiveShadow = true;
-            scene.add(ground);
+            world.add(ground);
+
+            // grating plates on the floor
+            const plate = new THREE.Mesh(
+                new THREE.CircleGeometry(7, 40),
+                new THREE.MeshStandardMaterial({ color: 0x241c17, roughness: 0.8, metalness: 0.5 })
+            );
+            plate.rotation.x = -Math.PI / 2;
+            plate.position.y = 0.02;
+            plate.receiveShadow = true;
+            world.add(plate);
 
             // ===== Anvil / forge table =====
-            const anvilBase = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.55, 0.7, 0.4, 24),
-                new THREE.MeshStandardMaterial({ color: 0x2a221c, roughness: 0.7, metalness: 0.5 })
-            );
-            anvilBase.position.set(0, 0.2, 0);
+            const anvilMat = new THREE.MeshStandardMaterial({ color: 0x2c2620, roughness: 0.55, metalness: 0.7 });
+
+            const anvilBase = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.85, 0.6, 24), anvilMat);
+            anvilBase.position.set(0, 0.3, 0);
             anvilBase.receiveShadow = true;
-            scene.add(anvilBase);
+            anvilBase.castShadow = true;
+            world.add(anvilBase);
 
-            // Forge furnace behind (glowing bricks + grate)
+            // anvil horn block
+            const anvilBody = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.28, 0.75), anvilMat);
+            anvilBody.position.set(0, 0.75, 0.55);
+            anvilBody.receiveShadow = true;
+            anvilBody.castShadow = true;
+            world.add(anvilBody);
+
+            const anvilFace = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.18, 0.6), anvilMat);
+            anvilFace.position.set(-0.55, 0.98, 0.55);
+            anvilFace.receiveShadow = true;
+            world.add(anvilFace);
+
+            // ===== Forge furnace behind (glowing brick box + chimney) =====
             const furnaceBody = new THREE.Mesh(
-                new THREE.BoxGeometry(2.4, 1.6, 1.2),
-                new THREE.MeshStandardMaterial({ color: 0x3a2c1e, roughness: 0.9, metalness: 0.1 })
+                new THREE.BoxGeometry(3.2, 2.4, 1.6),
+                new THREE.MeshStandardMaterial({ color: 0x43301f, roughness: 0.92, metalness: 0.05 })
             );
-            furnaceBody.position.set(0, 0.8, -1.6);
+            furnaceBody.position.set(0, 1.2, -2.2);
             furnaceBody.castShadow = true;
-            scene.add(furnaceBody);
+            world.add(furnaceBody);
 
-            // glowing furnace mouth
-            const furnaceGlow = new THREE.Mesh(
-                new THREE.PlaneGeometry(1.7, 1.0),
-                new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.8 })
+            // top of furnace
+            const furnaceTop = new THREE.Mesh(
+                new THREE.BoxGeometry(3.2, 0.2, 1.6),
+                new THREE.MeshStandardMaterial({ color: 0x2a1e15, roughness: 0.9, metalness: 0.1 })
             );
-            furnaceGlow.position.set(0, 0.95, -0.98);
+            furnaceTop.position.set(0, 2.5, -2.2);
+            world.add(furnaceTop);
+
+            // glowing furnace mouth (transparent additive)
+            const furnaceGlow = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.4, 1.5),
+                new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.85 })
+            );
+            furnaceGlow.position.set(0, 1.3, -1.35);
             furnaceGlow.rotation.y = Math.PI;
-            scene.add(furnaceGlow);
+            world.add(furnaceGlow);
 
             // ===== The iron blade on the anvil =====
             const bladeMat = new THREE.MeshStandardMaterial({
                 color: 0x8a2c08,
-                roughness: 0.35,
-                metalness: 0.75,
+                roughness: 0.3,
+                metalness: 0.85,
                 emissive: 0x7a1800,
                 emissiveIntensity: 0.9
             });
-            const blade = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.5), bladeMat);
-            blade.position.set(0, 0.48, 0.6);
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 0.55), bladeMat);
+            blade.position.set(0, 0.62, 0.6);
             blade.rotation.y = Math.PI / 6;
             blade.castShadow = true;
-            scene.add(blade);
+            world.add(blade);
 
-            // ===== Robotic arm (built from primitives) =====
+            // ===== Robotic arm (built from detailed primitives) =====
             const arm = new THREE.Group();
-            arm.position.set(2.6, 0, -1.2);
-            arm.rotation.y = -0.5;
-            scene.add(arm);
+            arm.position.set(3.4, 0, -1.6);
+            arm.rotation.y = -0.6;
+            world.add(arm);
 
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x3a4148, roughness: 0.4, metalness: 0.85 });
-            const trimMat = new THREE.MeshStandardMaterial({ color: 0x1c3a5e, roughness: 0.4, metalness: 0.6 });
-            const gripMat = new THREE.MeshStandardMaterial({ color: 0x49417a, roughness: 0.5, metalness: 0.7 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x3a4148, roughness: 0.35, metalness: 0.9 });
+            const trimMat = new THREE.MeshStandardMaterial({ color: 0x1c3a5e, roughness: 0.35, metalness: 0.65 });
+            const gripMat = new THREE.MeshStandardMaterial({ color: 0x49417a, roughness: 0.5, metalness: 0.75 });
+            const pipeMat = new THREE.MeshStandardMaterial({ color: 0x2f353b, roughness: 0.6, metalness: 0.6 });
 
-            // base
-            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.65, 0.6, 24), darkMat);
-            base.position.y = 0.5;
+            // pedestal base
+            const pedPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.35, 32), darkMat);
+            pedPlate.position.y = 0.2;
+            pedPlate.receiveShadow = true;
+            pedPlate.castShadow = true;
+            arm.add(pedPlate);
+
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.8, 0.8, 32), darkMat);
+            base.position.y = 0.75;
             base.castShadow = true;
             arm.add(base);
 
-            // shoulder housing
-            const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.7), trimMat);
-            shoulder.position.y = 0.9;
-            arm.add(shoulder);
+            // waist turret
+            const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.6, 0.7, 32), trimMat);
+            waist.position.y = 1.4;
+            waist.castShadow = true;
+            arm.add(waist);
+
+            // shoulder housing (two side plates)
+            [-0.42, 0.42].forEach(function (s) {
+                const plateSeg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.55, 0.9), darkMat);
+                plateSeg.position.set(s, 1.85, 0);
+                arm.add(plateSeg);
+            });
+
+            // shoulder joint ball
+            const shoulderBall = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), trimMat);
+            shoulderBall.position.y = 1.95;
+            arm.add(shoulderBall);
 
             // upper arm (rotates at shoulder)
             const upperArm = new THREE.Group();
-            upperArm.position.set(0, 1.1, 0);
+            upperArm.position.set(0, 1.95, 0);
             arm.add(upperArm);
 
-            const upperSeg = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.3, 0.34), darkMat);
-            upperSeg.position.y = 0.65;
+            // upper cylinder arm segment (rounded for realism)
+            const upperSeg = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 1.7, 24), darkMat);
+            upperSeg.position.y = 0.9;
+            upperSeg.castShadow = true;
             upperArm.add(upperSeg);
 
-            // elbow joint adding a small sphere
-            const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 20), trimMat);
-            elbow.position.y = 1.35;
+            // hydraulic rod on upper arm
+            const hydRod = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 12), pipeMat);
+            hydRod.position.set(0.18, 0.9, 0);
+            hydRod.rotation.z = 0.35;
+            upperArm.add(hydRod);
+
+            // elbow joint
+            const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), trimMat);
+            elbow.position.y = 1.85;
             upperArm.add(elbow);
 
             // forearm (rotates at elbow)
             const forearm = new THREE.Group();
-            forearm.position.y = 1.35;
+            forearm.position.y = 1.85;
             upperArm.add(forearm);
 
-            const foreSeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.1, 0.28), darkMat);
-            foreSeg.position.y = 0.55;
+            const foreSeg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 1.4, 24), darkMat);
+            foreSeg.position.y = 0.7;
+            foreSeg.castShadow = true;
             forearm.add(foreSeg);
 
             // wrist
-            const wrist = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.28, 0.3), trimMat);
-            wrist.position.y = 1.15;
+            const wrist = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.34, 0.4), trimMat);
+            wrist.position.y = 1.5;
             forearm.add(wrist);
 
             // hand clamp (pincer) that holds & strikes
             const hand = new THREE.Group();
-            hand.position.y = 1.32;
+            hand.position.y = 1.7;
             forearm.add(hand);
 
-            const palm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.26), gripMat);
+            const palm = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.24, 0.34), gripMat);
             hand.add(palm);
 
-            // pincer fingers
-            [ -1, 1 ].forEach(function (side) {
-                const finger = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.16), darkMat);
-                finger.position.set(side * 0.16, -0.22, 0);
+            // pincer fingers (curved-ish using cylinders)
+            [-1, 1].forEach(function (side) {
+                const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.6, 12), darkMat);
+                finger.position.set(side * 0.18, -0.28, 0);
+                finger.rotation.z = side * 0.12;
                 hand.add(finger);
+
+                const claw = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.2), darkMat);
+                claw.position.set(side * 0.2, -0.62, 0);
+                hand.add(claw);
             });
 
             // striking hammer head held by the hand
-            const hammer = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 0.28), darkMat);
-            hammer.position.set(0, -0.55, 0.05);
+            const hammer = new THREE.Mesh(
+                new THREE.BoxGeometry(0.55, 0.7, 0.38),
+                new THREE.MeshStandardMaterial({ color: 0x4a5560, roughness: 0.4, metalness: 0.9 })
+            );
+            hammer.position.set(0, -0.75, 0.05);
+            hammer.castShadow = true;
             hand.add(hammer);
 
             // ===== Spark particles =====
@@ -1865,14 +1953,14 @@
             sparkGeo.setAttribute('life', new THREE.BufferAttribute(life, 1));
             const sparkMat = new THREE.PointsMaterial({
                 color: 0xffb84d,
-                size: 0.06,
+                size: 0.1,
                 transparent: true,
                 opacity: 1,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false
             });
             const sparks = new THREE.Points(sparkGeo, sparkMat);
-            scene.add(sparks);
+            world.add(sparks);
 
             // ===== Ember / fire particles near furnace =====
             const emberCount = 120;
@@ -1888,14 +1976,14 @@
             emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
             const emberMat = new THREE.PointsMaterial({
                 color: 0xff8c3a,
-                size: 0.05,
+                size: 0.08,
                 transparent: true,
                 opacity: 0.9,
                 blending: THREE.AdditiveBlending,
                 depthWrite: false
             });
             const embers = new THREE.Points(emberGeo, emberMat);
-            scene.add(embers);
+            world.add(embers);
 
             // ===== Animation state =====
             function emitSparks(position) {
@@ -1962,19 +2050,20 @@
 
                 upperArm.rotation.z = upperArmAngle;
                 forearm.rotation.z = lowerArmAngle;
-                hand.position.y = 1.32 - handDrop;
+                hand.position.y = 1.7 - handDrop;
 
                 // Metal heat (blade glows brightest right before/during strike)
                 const heat = Math.sin(cycle * Math.PI); // 0 -> 1 -> 0
-                bladeMat.emissiveIntensity = 0.8 + heat * 1.4;
-                bladeMat.color.setHSL(0.06 - heat * 0.02, 0.8, 0.25 + heat * 0.2);
-                forgeLight.intensity = 2.0 + heat * 2.2;
+                bladeMat.emissiveIntensity = 0.9 + heat * 2.2;
+                bladeMat.color.setHSL(0.06 - heat * 0.02, 0.85, 0.24 + heat * 0.22);
+                forgeLight.intensity = 6 + heat * 10;
                 forgeLight.color.setHSL(0.06, 0.95, 0.5 + heat * 0.3);
+                emberLight.intensity = 2.2 + heat * 2.5;
                 furnaceGlow.material.opacity = 0.7 + heat * 0.3;
 
                 // Sparks on strike
                 if (striking) {
-                    emitSparks(new THREE.Vector3(0, 0.55, 0.7));
+                    emitSparks(new THREE.Vector3(0, 0.6, 0.7));
                 }
 
                 // Update sparks (fade: dead sparks sink below ground)
@@ -2013,18 +2102,18 @@
                 const scrollRatio = Math.min(1, Math.max(0, window.scrollY / scrollMax));
 
                 const baseRadius = -0.3 * Math.PI + scrollRatio * 0.85 * Math.PI;
-                const radiusBase = 10.5 - 2.2 * scrollRatio;
-                const heightBase = 3.2 + 6.5 * scrollRatio;
+                const radiusBase = 13 - 3.5 * scrollRatio;
+                const heightBase = 4.5 + 9 * scrollRatio;
 
                 camera.position.x = Math.sin(baseRadius) * radiusBase;
                 camera.position.z = Math.cos(baseRadius) * radiusBase;
                 camera.position.y = heightBase;
 
                 // gentle live sway so it always feels alive
-                camera.position.x += Math.sin(t * 0.3) * 0.15;
-                camera.position.y += Math.sin(t * 0.4 + 1) * 0.08;
+                camera.position.x += Math.sin(t * 0.3) * 0.25;
+                camera.position.y += Math.sin(t * 0.4 + 1) * 0.15;
 
-                camera.lookAt(0, 1.1, -0.4);
+                camera.lookAt(0, 2.4, -0.4);
 
                 renderer.render(scene, camera);
             }
