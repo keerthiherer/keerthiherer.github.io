@@ -80,6 +80,33 @@
 
         ::selection { background: var(--primary); color: #fff; }
 
+        /* ============ Forge background scene ============ */
+        #forgeCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            display: block;
+            background: radial-gradient(ellipse at 50% 70%, #1b1410 0%, #0a0806 60%, #050403 100%);
+        }
+        body.has-forge { background-color: #0c0a08; }
+
+        /* cinematic vignette over the forge for readability */
+        #forge-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%),
+                linear-gradient(to bottom, rgba(10,8,6,0.35) 0%, rgba(10,8,6,0) 12%, rgba(10,8,6,0) 85%, rgba(8,6,5,0.5) 100%);
+            opacity: 0;
+            transition: opacity .8s ease;
+        }
+        body.has-forge #forge-vignette { opacity: 1; }
+
+
         /* Custom scrollbar */
         ::-webkit-scrollbar { width: 10px; }
         ::-webkit-scrollbar-track { background: var(--bg-secondary); }
@@ -279,7 +306,12 @@
         .btn-secondary:hover { background: var(--primary); color: #fff; transform: translateY(-4px); }
 
         /* ============ Section scaffolding ============ */
-        section { position: relative; padding: 110px 0; scroll-margin-top: var(--header-h); }
+        section { position: relative; padding: 110px 0; scroll-margin-top: var(--header-h); z-index: 1; }
+
+        .about, .gallery, .updates, .projects, .achievements, .contact {
+            background: color-mix(in srgb, var(--bg-secondary) 88%, transparent);
+        }
+        .projects, .achievements, .contact { background: color-mix(in srgb, var(--bg-primary) 88%, transparent); }
 
         .section-title {
             font-size: 40px;
@@ -315,9 +347,9 @@
             padding: 80px 0;
             overflow: hidden;
             background:
-                radial-gradient(circle at 85% 20%, rgba(232,89,12,0.10), transparent 40%),
-                radial-gradient(circle at 15% 85%, rgba(21,128,61,0.08), transparent 40%),
-                var(--bg-primary);
+                radial-gradient(circle at 85% 20%, rgba(232,89,12,0.12), transparent 40%),
+                radial-gradient(circle at 15% 85%, rgba(21,128,61,0.10), transparent 40%),
+                color-mix(in srgb, var(--bg-primary) 78%, transparent);
         }
 
         .grid-bg {
@@ -482,7 +514,7 @@
         .reveal-left.in-view, .reveal-right.in-view, .reveal-scale.in-view { transform: none; }
 
         /* ============ About ============ */
-        .about { background: var(--bg-secondary); }
+        .about { background: color-mix(in srgb, var(--bg-secondary) 86%, transparent); }
 
         .about-grid {
             display: grid;
@@ -607,7 +639,7 @@
         }
 
         /* ============ Gallery ============ */
-        .gallery { background: var(--bg-secondary); }
+        .gallery { background: color-mix(in srgb, var(--bg-secondary) 86%, transparent); }
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -620,22 +652,30 @@
             position: relative;
             width: 100%; height: 100%;
             transform-style: preserve-3d;
-            transition: transform .7s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform .6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .3s ease;
             border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow-md);
         }
-        .gallery-item:hover .gallery-card { transform: rotateY(12deg) rotateX(6deg); }
-        .gallery-item.flat:hover .gallery-card, .gallery-item:hover.flip .gallery-card { transform: rotateY(0); }
+
+        /* Tilt cards: gentle 3D tilt driven by JS on mouse move */
+        .gallery-item:not(.flip) .gallery-card { transition: transform .25s ease, box-shadow .3s ease; }
+
+        /* Flip cards: rotate the whole card 180deg to reveal the back cleanly */
+        .gallery-item.flip .gallery-card { transition: transform .7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .gallery-item.flip:hover .gallery-card,
+        .gallery-item.flip.is-flipped .gallery-card,
+        .gallery-item.flip.is-flipped .gallery-card .gallery-back { transform: rotateY(180deg); }
 
         .gallery-front, .gallery-back {
             position: absolute;
             inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
             border-radius: var(--radius);
             overflow: hidden;
             display: flex;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            pointer-events: none;
         }
 
         .gallery-front {
@@ -664,19 +704,10 @@
             padding: 26px;
             text-align: center;
             border: 1px solid var(--border-color);
+            -webkit-transform: rotateY(180deg);
         }
         .gallery-back h4 { color: var(--primary); margin-bottom: 12px; font-size: 18px; }
         .gallery-back p { color: var(--text-tertiary); font-size: 14px; }
-
-        .flip .gallery-front,
-        .gallery-card.flip-front { transform: rotateY(0); }
-        .flip:hover .gallery-card { transform: rotateY(180deg); }
-        .flip .gallery-card { transform: rotateY(0); }
-        .flip:hover .gallery-back { transform: rotateY(0); }
-
-        /* flip variant uses full card flip */
-        .gallery-item.flip:hover .gallery-card { transform: rotateY(180deg); }
-        .gallery-item.flip:hover .gallery-card .gallery-front { display: none; }
 
         /* ============ Achievements ============ */
         .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -732,7 +763,7 @@
         }
 
         /* ============ Updates / posts ============ */
-        .updates { background: var(--bg-secondary); }
+        .updates { background: color-mix(in srgb, var(--bg-secondary) 86%, transparent); }
         .updates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
         .updates-col h3 {
             font-size: 20px;
@@ -876,6 +907,8 @@
 <body>
     <div id="scrollProgress"></div>
     <div id="cursorGlow" aria-hidden="true"></div>
+    <canvas id="forgeCanvas" aria-hidden="true"></canvas>
+    <div id="forge-vignette" aria-hidden="true"></div>
 
     <!-- ============ Navigation ============ -->
     <header id="siteHeader">
@@ -982,23 +1015,23 @@
                         <div class="tab-panel" id="tab-skills">
                             <div class="skill-bars">
                                 <div class="skill-row">
-                                    <div class="top"><span>Web Development</span><span>90%</span></div>
-                                    <div class="bar"><div class="fill" data-width="90"></div></div>
+                                    <div class="top"><span>Embedded Systems</span><span>92%</span></div>
+                                    <div class="bar"><div class="fill" data-width="92"></div></div>
                                 </div>
                                 <div class="skill-row">
-                                    <div class="top"><span>Embedded Systems</span><span>85%</span></div>
-                                    <div class="bar"><div class="fill" data-width="85"></div></div>
+                                    <div class="top"><span>IoT Solutions</span><span>88%</span></div>
+                                    <div class="bar"><div class="fill" data-width="88"></div></div>
                                 </div>
                                 <div class="skill-row">
-                                    <div class="top"><span>IoT Solutions</span><span>80%</span></div>
-                                    <div class="bar"><div class="fill" data-width="80"></div></div>
+                                    <div class="top"><span>Circuit &amp; PCB Design</span><span>82%</span></div>
+                                    <div class="bar"><div class="fill" data-width="82"></div></div>
                                 </div>
                                 <div class="skill-row">
-                                    <div class="top"><span>AI &amp; Machine Learning</span><span>75%</span></div>
-                                    <div class="bar"><div class="fill" data-width="75"></div></div>
+                                    <div class="top"><span>AI &amp; Machine Learning</span><span>76%</span></div>
+                                    <div class="bar"><div class="fill" data-width="76"></div></div>
                                 </div>
                                 <div class="skill-row">
-                                    <div class="top"><span>Circuit &amp; PCB Design</span><span>70%</span></div>
+                                    <div class="top"><span>Web Development</span><span>70%</span></div>
                                     <div class="bar"><div class="fill" data-width="70"></div></div>
                                 </div>
                             </div>
@@ -1007,19 +1040,14 @@
                         <div class="tab-panel" id="tab-languages">
                             <div class="skills-list">
                                 <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                                    <h4>Web Development</h4>
-                                    <p>React, SQL, MongoDB, Django REST</p>
-                                </div>
-                                <div class="skill-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 9 8 6M16 9l-8 6"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg>
                                     <h4>Embedded Systems</h4>
                                     <p>Arduino, Raspberry Pi, STM32</p>
                                 </div>
                                 <div class="skill-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                    <h4>IoT Solutions</h4>
-                                    <p>Smart Devices, MQTT, Cloud, PCB Design</p>
+                                    <h4>IoT Hardware</h4>
+                                    <p>Smart Devices, Sensors, MQTT, PCB Design</p>
                                 </div>
                                 <div class="skill-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 2.2 1 4 2.5 5.5.6.6 1 1.4 1 2.5h7c0-1 .4-1.9 1-2.5C18 13 19 11.2 19 9a7 7 0 0 0-7-7z"/><line x1="10" y1="21" x2="14" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
@@ -1030,6 +1058,11 @@
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                                     <h4>Languages</h4>
                                     <p>Python, C/C++</p>
+                                </div>
+                                <div class="skill-item">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                    <h4>Web Development</h4>
+                                    <p>React, SQL, MongoDB, Django REST</p>
                                 </div>
                                 <div class="skill-item">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -1069,55 +1102,10 @@
             <div class="container">
                 <div class="section-label">Portfolio</div>
                 <h2 class="section-title">Featured Projects</h2>
-                <p class="section-sub">A selection of projects spanning web development, embedded systems, IoT, and automation.</p>
+                <p class="section-sub">A selection of projects anchored in hardware engineering — embedded systems, IoT, and automation — alongside supporting software.</p>
 
                 <div class="projects-grid" id="projectsGrid">
                     <div class="project-card tilt-3d reveal">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 14 2 2 4-4"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Scouts &amp; Guides Software</h3>
-                            <p>A comprehensive application for Bharat Scouts and Guides with a rich GUI featuring images, audio, and video resources. Built as a class 12 investigatory project.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">PyQt5</span>
-                                <span class="tag">GUI</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.1s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Scouts Data Entry SQL</h3>
-                            <p>A Python application for streamlined data entry of Scouts &amp; Guides records, integrated with a MySQL database and an intuitive user interface.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">MySQL</span>
-                                <span class="tag">PyQt5</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.2s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Keerthi AI</h3>
-                            <p>A Python-based AI automation program leveraging speech recognition, web browsing, and third-party APIs for hands-free assistance and automation.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Speech Recognition</span>
-                                <span class="tag">Wolfram Alpha</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.3s">
                         <div class="project-image">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M2 20l4-8 4 4 6-12 4 16"/><circle cx="16" cy="8" r="2"/></svg>
                         </div>
@@ -1132,7 +1120,37 @@
                         </div>
                     </div>
 
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.4s">
+                    <div class="project-card tilt-3d reveal" style="transition-delay:.1s">
+                        <div class="project-image">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+                        </div>
+                        <div class="project-content">
+                            <h3>Keerthi AI</h3>
+                            <p>A Python-based AI automation program leveraging speech recognition, web browsing, and third-party APIs for hands-free assistance and automation.</p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Speech Recognition</span>
+                                <span class="tag">Wolfram Alpha</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card tilt-3d reveal" style="transition-delay:.2s">
+                        <div class="project-image">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <div class="project-content">
+                            <h3>Malware Detection Tool</h3>
+                            <p>A Python-based security tool that identifies malicious file signatures and processes using pattern analysis to improve system security posture.</p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Security</span>
+                                <span class="tag">Automation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card tilt-3d reveal" style="transition-delay:.3s">
                         <div class="project-image">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         </div>
@@ -1147,17 +1165,32 @@
                         </div>
                     </div>
 
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.5s">
+                    <div class="project-card tilt-3d reveal" style="transition-delay:.4s">
                         <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 14 2 2 4-4"/></svg>
                         </div>
                         <div class="project-content">
-                            <h3>Malware Detection Tool</h3>
-                            <p>A Python-based security tool that identifies malicious file signatures and processes using pattern analysis to improve system security posture.</p>
+                            <h3>Scouts &amp; Guides Software</h3>
+                            <p>A comprehensive application for Bharat Scouts and Guides with a rich GUI featuring images, audio, and video resources. Built as a class 12 investigatory project.</p>
                             <div class="project-tags">
                                 <span class="tag">Python</span>
-                                <span class="tag">Security</span>
-                                <span class="tag">Automation</span>
+                                <span class="tag">PyQt5</span>
+                                <span class="tag">GUI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card tilt-3d reveal" style="transition-delay:.5s">
+                        <div class="project-image">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <div class="project-content">
+                            <h3>Scouts Data Entry SQL</h3>
+                            <p>A Python application for streamlined data entry of Scouts &amp; Guides records, integrated with a MySQL database and an intuitive user interface.</p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">MySQL</span>
+                                <span class="tag">PyQt5</span>
                             </div>
                         </div>
                     </div>
@@ -1483,10 +1516,11 @@
 
             /* ---------- Typed effect ---------- */
             const phrases = [
+                'Embedded Systems Engineer',
+                'IoT & Hardware Developer',
                 'Electronics & Communication Engineer',
-                'Full-Stack Developer',
-                'IoT & Embedded Systems Specialist',
-                'AI & Machine Learning Enthusiast'
+                'AI & Machine Learning Enthusiast',
+                'Full-Stack Developer'
             ];
             const typedEl = document.getElementById('typed');
             let pIdx = 0, cIdx = 0, deleting = false;
@@ -1591,18 +1625,38 @@
                 });
             });
 
-            /* ---------- Gallery flip on click (mobile friendly) ---------- */
+            /* ---------- Gallery: tilt for normal cards, flip for flip cards ---------- */
             document.querySelectorAll('.gallery-item').forEach(item => {
-                item.addEventListener('click', () => {
-                    const card = item.querySelector('.gallery-card');
-                    if (card) {
-                        const isFlipped = card.style.transform === 'rotateY(180deg)';
-                        card.style.transition = 'transform .7s cubic-bezier(0.4,0,0.2,1)';
-                        if (item.classList.contains('flip')) {
-                            card.style.transform = isFlipped ? '' : 'rotateY(180deg)';
-                        }
-                    }
-                });
+                const card = item.querySelector('.gallery-card');
+                if (!card) return;
+
+                const isFlip = item.classList.contains('flip');
+
+                if (isFlip) {
+                    // Flip cards: toggle on click/tap too (mobile friendly)
+                    item.addEventListener('click', () => {
+                        item.classList.toggle('is-flipped');
+                    });
+                    item.addEventListener('mouseenter', () => {
+                        item.classList.add('is-flipped');
+                    });
+                    item.addEventListener('mouseleave', () => {
+                        item.classList.remove('is-flipped');
+                    });
+                } else {
+                    // Normal cards: subtle 3D tilt following the pointer
+                    item.addEventListener('mousemove', (e) => {
+                        const r = item.getBoundingClientRect();
+                        const cx = (e.clientX - r.left) / r.width - 0.5;
+                        const cy = (e.clientY - r.top) / r.height - 0.5;
+                        card.style.transform = 'rotateY(' + (cx * 10) + 'deg) rotateX(' + (-cy * 8) + 'deg)';
+                        card.style.boxShadow = 'var(--shadow-lg)';
+                    });
+                    item.addEventListener('mouseleave', () => {
+                        card.style.transform = '';
+                        card.style.boxShadow = '';
+                    });
+                }
             });
 
             /* ---------- Cursor glow (desktop) ---------- */
@@ -1625,6 +1679,366 @@
                 });
             });
 
+        })();
+    </script>
+
+    <!-- ============ 3D Robotic Hand Forging Scene (Three.js) ============ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            const canvas = document.getElementById('forgeCanvas');
+            const vignette = document.getElementById('forge-vignette');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            // Scene, camera, renderer
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.Fog(0x050403, 18, 42);
+
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+            const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(0, 3.5, 11);
+
+            // Lights
+            scene.add(new THREE.AmbientLight(0x33261c, 0.6));
+
+            const keyLight = new THREE.DirectionalLight(0xfff3e0, 1.1);
+            keyLight.position.set(-4, 8, 6);
+            keyLight.castShadow = true;
+            keyLight.shadow.mapSize.width = 1024;
+            keyLight.shadow.mapSize.height = 1024;
+            scene.add(keyLight);
+
+            // Orange forge glow (point light) — animates as metal heats/throbs
+            const forgeLight = new THREE.PointLight(0xff6b1a, 2.2, 16, 2);
+            forgeLight.position.set(0, 2.2, 0);
+            scene.add(forgeLight);
+
+            const emberLight = new THREE.PointLight(0xff4000, 0.9, 10, 2);
+            emberLight.position.set(0, 0.6, 0.4);
+            scene.add(emberLight);
+
+            // ===== Ground =====
+            const ground = new THREE.Mesh(
+                new THREE.CircleGeometry(16, 48),
+                new THREE.MeshStandardMaterial({ color: 0x191410, roughness: 0.95, metalness: 0.1 })
+            );
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = 0;
+            ground.receiveShadow = true;
+            scene.add(ground);
+
+            // ===== Anvil / forge table =====
+            const anvilBase = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.7, 0.4, 24),
+                new THREE.MeshStandardMaterial({ color: 0x2a221c, roughness: 0.7, metalness: 0.5 })
+            );
+            anvilBase.position.set(0, 0.2, 0);
+            anvilBase.receiveShadow = true;
+            scene.add(anvilBase);
+
+            // Forge furnace behind (glowing bricks + grate)
+            const furnaceBody = new THREE.Mesh(
+                new THREE.BoxGeometry(2.4, 1.6, 1.2),
+                new THREE.MeshStandardMaterial({ color: 0x3a2c1e, roughness: 0.9, metalness: 0.1 })
+            );
+            furnaceBody.position.set(0, 0.8, -1.6);
+            furnaceBody.castShadow = true;
+            scene.add(furnaceBody);
+
+            // glowing furnace mouth
+            const furnaceGlow = new THREE.Mesh(
+                new THREE.PlaneGeometry(1.7, 1.0),
+                new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.8 })
+            );
+            furnaceGlow.position.set(0, 0.95, -0.98);
+            furnaceGlow.rotation.y = Math.PI;
+            scene.add(furnaceGlow);
+
+            // ===== The iron blade on the anvil =====
+            const bladeMat = new THREE.MeshStandardMaterial({
+                color: 0x8a2c08,
+                roughness: 0.35,
+                metalness: 0.75,
+                emissive: 0x7a1800,
+                emissiveIntensity: 0.9
+            });
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.5), bladeMat);
+            blade.position.set(0, 0.48, 0.6);
+            blade.rotation.y = Math.PI / 6;
+            blade.castShadow = true;
+            scene.add(blade);
+
+            // ===== Robotic arm (built from primitives) =====
+            const arm = new THREE.Group();
+            arm.position.set(2.6, 0, -1.2);
+            arm.rotation.y = -0.5;
+            scene.add(arm);
+
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x3a4148, roughness: 0.4, metalness: 0.85 });
+            const trimMat = new THREE.MeshStandardMaterial({ color: 0x1c3a5e, roughness: 0.4, metalness: 0.6 });
+            const gripMat = new THREE.MeshStandardMaterial({ color: 0x49417a, roughness: 0.5, metalness: 0.7 });
+
+            // base
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.65, 0.6, 24), darkMat);
+            base.position.y = 0.5;
+            base.castShadow = true;
+            arm.add(base);
+
+            // shoulder housing
+            const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.7), trimMat);
+            shoulder.position.y = 0.9;
+            arm.add(shoulder);
+
+            // upper arm (rotates at shoulder)
+            const upperArm = new THREE.Group();
+            upperArm.position.set(0, 1.1, 0);
+            arm.add(upperArm);
+
+            const upperSeg = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.3, 0.34), darkMat);
+            upperSeg.position.y = 0.65;
+            upperArm.add(upperSeg);
+
+            // elbow joint adding a small sphere
+            const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 20), trimMat);
+            elbow.position.y = 1.35;
+            upperArm.add(elbow);
+
+            // forearm (rotates at elbow)
+            const forearm = new THREE.Group();
+            forearm.position.y = 1.35;
+            upperArm.add(forearm);
+
+            const foreSeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.1, 0.28), darkMat);
+            foreSeg.position.y = 0.55;
+            forearm.add(foreSeg);
+
+            // wrist
+            const wrist = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.28, 0.3), trimMat);
+            wrist.position.y = 1.15;
+            forearm.add(wrist);
+
+            // hand clamp (pincer) that holds & strikes
+            const hand = new THREE.Group();
+            hand.position.y = 1.32;
+            forearm.add(hand);
+
+            const palm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.26), gripMat);
+            hand.add(palm);
+
+            // pincer fingers
+            [ -1, 1 ].forEach(function (side) {
+                const finger = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.16), darkMat);
+                finger.position.set(side * 0.16, -0.22, 0);
+                hand.add(finger);
+            });
+
+            // striking hammer head held by the hand
+            const hammer = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 0.28), darkMat);
+            hammer.position.set(0, -0.55, 0.05);
+            hand.add(hammer);
+
+            // ===== Spark particles =====
+            const sparkCount = 260;
+            const sparkGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(sparkCount * 3);
+            const velocities = [];
+            const life = new Float32Array(sparkCount);
+            for (let i = 0; i < sparkCount; i++) {
+                positions[i * 3] = 0;
+                positions[i * 3 + 1] = 0;
+                positions[i * 3 + 2] = 0;
+                velocities.push({ x: 0, y: 0, z: 0 });
+                life[i] = 0;
+            }
+            sparkGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            sparkGeo.setAttribute('life', new THREE.BufferAttribute(life, 1));
+            const sparkMat = new THREE.PointsMaterial({
+                color: 0xffb84d,
+                size: 0.06,
+                transparent: true,
+                opacity: 1,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const sparks = new THREE.Points(sparkGeo, sparkMat);
+            scene.add(sparks);
+
+            // ===== Ember / fire particles near furnace =====
+            const emberCount = 120;
+            const emberGeo = new THREE.BufferGeometry();
+            const emberPos = new Float32Array(emberCount * 3);
+            const emberVel = [];
+            for (let i = 0; i < emberCount; i++) {
+                emberPos[i * 3] = (Math.random() - 0.5) * 2;
+                emberPos[i * 3 + 1] = Math.random() * 2.2;
+                emberPos[i * 3 + 2] = -1.6;
+                emberVel.push({ x: 0, y: 0.4 + Math.random() * 0.5, z: 0 });
+            }
+            emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+            const emberMat = new THREE.PointsMaterial({
+                color: 0xff8c3a,
+                size: 0.05,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const embers = new THREE.Points(emberGeo, emberMat);
+            scene.add(embers);
+
+            // ===== Animation state =====
+            function emitSparks(position) {
+                for (let i = 0; i < sparkCount; i++) {
+                    const p = positions;
+                    p[i * 3] = position.x + (Math.random() - 0.5) * 0.3;
+                    p[i * 3 + 1] = position.y + 0.05;
+                    p[i * 3 + 2] = position.z + (Math.random() - 0.5) * 0.3;
+                    const speed = 2.2 + Math.random() * 3.5;
+                    const a = Math.random() * Math.PI * 2;
+                    const up = 1 + Math.random() * 2.4;
+                    velocities[i].x = Math.cos(a) * speed * 0.6;
+                    velocities[i].y = up;
+                    velocities[i].z = Math.sin(a) * speed * 0.6;
+                    life[i] = 1;
+                }
+            }
+
+            // ===== Render loop (keeps forging) =====
+            const clock = new THREE.Clock();
+            const sceneDuration = 6.5; // seconds per strike cycle
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+                const cycle = (t % sceneDuration) / sceneDuration; // 0..1
+
+                // ----- Forging motion -----
+                // Raise hand into position, then strike down (ease)
+                let lowerArmAngle, upperArmAngle, handDrop, striking;
+                if (cycle < 0.15) {
+                    // lifting into position
+                    lowerArmAngle = 0.9;
+                    upperArmAngle = 0.5;
+                    handDrop = 0;
+                    striking = false;
+                } else if (cycle < 0.35) {
+                    const f = (cycle - 0.15) / 0.2;
+                    lowerArmAngle = 0.9 + 0.35 * f;
+                    upperArmAngle = -0.35 * f;
+                    handDrop = 0.3 * f; // bring hand up slightly
+                    striking = false;
+                } else if (cycle < 0.55) {
+                    // strike down
+                    const f = (cycle - 0.35) / 0.2;
+                    lowerArmAngle = 1.25 - 0.55 * f;
+                    upperArmAngle = -0.35 + 0.55 * f;
+                    handDrop = 0.3 + 1.1 * f; // slam down onto blade
+                    striking = f > 0.85;
+                } else if (cycle < 0.8) {
+                    // brief rest
+                    lowerArmAngle = 0.7;
+                    upperArmAngle = 0.2;
+                    handDrop = 0.0;
+                    striking = false;
+                } else {
+                    // lift up for next strike
+                    const f = (cycle - 0.8) / 0.2;
+                    lowerArmAngle = 0.7 + 0.2 * f;
+                    upperArmAngle = 0.2;
+                    handDrop = 0;
+                    striking = false;
+                }
+
+                upperArm.rotation.z = upperArmAngle;
+                forearm.rotation.z = lowerArmAngle;
+                hand.position.y = 1.32 - handDrop;
+
+                // Metal heat (blade glows brightest right before/during strike)
+                const heat = Math.sin(cycle * Math.PI); // 0 -> 1 -> 0
+                bladeMat.emissiveIntensity = 0.8 + heat * 1.4;
+                bladeMat.color.setHSL(0.06 - heat * 0.02, 0.8, 0.25 + heat * 0.2);
+                forgeLight.intensity = 2.0 + heat * 2.2;
+                forgeLight.color.setHSL(0.06, 0.95, 0.5 + heat * 0.3);
+                furnaceGlow.material.opacity = 0.7 + heat * 0.3;
+
+                // Sparks on strike
+                if (striking) {
+                    emitSparks(new THREE.Vector3(0, 0.55, 0.7));
+                }
+
+                // Update sparks (fade: dead sparks sink below ground)
+                const posAttr = sparks.geometry.attributes.position;
+                const pArr = posAttr.array;
+                for (let i = 0; i < sparkCount; i++) {
+                    if (life[i] > 0) {
+                        life[i] -= 0.035;
+                        velocities[i].y -= 0.18;
+                        pArr[i * 3] += velocities[i].x * 0.016;
+                        pArr[i * 3 + 1] += velocities[i].y * 0.016;
+                        pArr[i * 3 + 2] += velocities[i].z * 0.016;
+                        if (life[i] <= 0) {
+                            pArr[i * 3 + 1] = -1.5;
+                        }
+                    } else if (pArr[i * 3 + 1] > -1.0) {
+                        pArr[i * 3 + 1] = -1.5;
+                    }
+                }
+                posAttr.needsUpdate = true;
+
+                // Embers rise from furnace
+                const eArr = emberGeo.attributes.position.array;
+                for (let i = 0; i < emberCount; i++) {
+                    eArr[i * 3 + 1] += emberVel[i].y * 0.02;
+                    if (eArr[i * 3 + 1] > 2.4) {
+                        eArr[i * 3] = (Math.random() - 0.5) * 2;
+                        eArr[i * 3 + 1] = 0.8;
+                        eArr[i * 3 + 2] = -1.6;
+                    }
+                }
+                emberGeo.attributes.position.needsUpdate = true;
+
+                // ----- Camera driven by scroll (3D movement) -----
+                const scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const scrollRatio = Math.min(1, Math.max(0, window.scrollY / scrollMax));
+
+                const baseRadius = -0.3 * Math.PI + scrollRatio * 0.85 * Math.PI;
+                const radiusBase = 10.5 - 2.2 * scrollRatio;
+                const heightBase = 3.2 + 6.5 * scrollRatio;
+
+                camera.position.x = Math.sin(baseRadius) * radiusBase;
+                camera.position.z = Math.cos(baseRadius) * radiusBase;
+                camera.position.y = heightBase;
+
+                // gentle live sway so it always feels alive
+                camera.position.x += Math.sin(t * 0.3) * 0.15;
+                camera.position.y += Math.sin(t * 0.4 + 1) * 0.08;
+
+                camera.lookAt(0, 1.1, -0.4);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // ===== Resize =====
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Only reveal the scene once it is rendering (fallback if blocked)
+            document.body.classList.add('has-forge');
         })();
     </script>
 </body>
