@@ -68,28 +68,9 @@ async function checkGallery(data) {
     const categories = new Set(gallery.categories || []);
     for (const item of gallery.items) {
         if (!categories.has(item.category)) fail(`gallery.json: unknown category ${item.category}`);
-        if (!item.src || !(await exists(item.src))) fail(`gallery.json: missing image ${item.src}`);
+        if (!item.title) fail("gallery.json: item missing title");
     }
     if (gallery.items.length < 20) fail(`gallery.json: expected at least 20 items, got ${gallery.items.length}`);
-    const realCount = gallery.items.filter((item) => item.placeholder === false).length;
-    if (realCount < 8) fail(`gallery.json: expected at least 8 verified images, got ${realCount}`);
-}
-
-async function checkEvent(data) {
-    const events = data["events.json"];
-    const gallery = data["gallery.json"];
-    const event = events?.singaporeIndiaHackathon;
-    if (!event) {
-        fail("events.json: missing singaporeIndiaHackathon object");
-        return;
-    }
-    const category = event.galleryCategory;
-    if (!gallery?.items?.some((item) => item.category === category)) {
-        fail(`events.json: galleryCategory ${category} has no matching gallery items`);
-    }
-    if (!/runner-up/i.test(event.result || "")) fail("events.json: result must state runner-up");
-    if (!event.team) fail("events.json: missing team");
-    if (!event.sourceUrl) fail("events.json: missing sourceUrl");
 }
 
 async function checkCopy(sources) {
@@ -114,9 +95,14 @@ async function checkCopy(sources) {
 
 async function checkFeatures(html) {
     const interactions = await readFile(path.join(root, "assets/js/interactions.js"), "utf8");
+    const galleryJs = await readFile(path.join(root, "assets/js/gallery.js"), "utf8");
     if (!html.includes("data-achievement-step")) fail("index.html: missing achievement story steps");
     if (!interactions.includes("function initAchievementStory()")) fail("interactions.js: missing initAchievementStory definition");
     if (!interactions.includes("initAchievementStory();")) fail("interactions.js: initAchievementStory is not called");
+    if (html.includes('id="global-hackathon"')) fail("index.html: standalone SIH 2026 section still exists");
+    if (html.includes('href="#global-hackathon"')) fail("index.html: SIH 2026 section link still exists");
+    if (galleryJs.includes('createElement("img")')) fail("gallery.js: gallery still renders images");
+    if (!html.includes("timeline-image-slot")) fail("index.html: timeline image slots missing");
 }
 
 async function main() {
@@ -125,7 +111,6 @@ async function main() {
     const jsCount = await checkJavaScriptFiles();
     const data = await checkJson();
     await checkGallery(data);
-    await checkEvent(data);
     await checkFeatures(html);
 
     const copySources = [
@@ -139,7 +124,6 @@ async function main() {
         "assets/style.css",
         "assets/script.js",
         "assets/data/gallery.json",
-        "assets/data/events.json",
         "assets/data/social-feed.json",
         "serverless/social-feed.worker.js",
         "og-image.png",

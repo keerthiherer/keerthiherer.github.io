@@ -1,18 +1,17 @@
 # Keerthibalan G — Engineering Portfolio V2
 
-Premium static portfolio for <https://keerthiherer.github.io/>. It preserves the existing engineering content while adding a component-based data layer, visual gallery, verified competition records, social-feed adapters, interactive timeline, project modals and a refreshed visual system.
+Premium static portfolio for <https://keerthiherer.github.io/>. It preserves the existing engineering content while adding a component-based data layer, uniform gallery image slots, verified competition records, social-feed adapters, interactive timeline, project modals and a refreshed visual system.
 
 ## Structure
 
 - `index.html` — semantic page content, metadata, section roots and native dialogs
-- `assets/style.css` — responsive ECE design system, gallery, event, feed, modal and footer styles
+- `assets/style.css` — responsive ECE design system, uniform gallery slots, feed, modal and footer styles
 - `assets/script.js` — ES module entrypoint that loads data and initialises components
-- `assets/js/` — reusable modules for interactions, gallery, event detail, social feed and modals
-- `assets/data/gallery.json` — gallery content, categories, image paths and illustration flags
-- `assets/data/events.json` — verified Singapore–India Hackathon event record
+- `assets/js/` — reusable modules for interactions, gallery, social feed and modals
+- `assets/data/gallery.json` — gallery content, categories and reserved image references
 - `assets/data/social-feed.json` — feed endpoint configuration and profile URLs
 - `assets/data/social-fallback.json` — optional verified manual posts; empty by default
-- `assets/gallery/` — genuine repository screenshots and labelled concept illustrations
+- `assets/gallery/` — image files kept locally for manual insertion into reserved slots
 - `serverless/social-feed.worker.js` — Cloudflare Worker adapter for official APIs
 - `scripts/verify.mjs`, `scripts/build.mjs` — dependency-free verification and static build
 - `profile.jpeg` — portrait used in the page and social metadata
@@ -38,16 +37,16 @@ npm run build
 npm run check
 ```
 
-`npm run verify` checks internal anchors, duplicate ids, JSON validity, gallery paths, event gallery categories, required assets, forbidden debug copy and JavaScript syntax. `npm run build` writes a deployable `dist/` copy while preserving root-relative paths for GitHub Pages.
+`npm run verify` checks internal anchors, duplicate ids, JSON validity, gallery categories, reserved image slots, required assets, forbidden debug copy and JavaScript syntax. `npm run build` writes a deployable `dist/` copy while preserving root-relative paths for GitHub Pages.
 
 ## Gallery workflow
 
-1. Add verified photographs or screenshots to `assets/gallery/`.
-2. Edit `assets/data/gallery.json` with the real `src`, `alt`, `category`, `description` and `aspect`.
-3. Set `placeholder` to `false` for verified images.
+1. Keep or replace the reserved `.gallery-media.image-slot` areas in each gallery card.
+2. Add the chosen image manually inside the reserved slot when ready.
+3. Update `assets/data/gallery.json` with the matching `src` and `alt` values for future reference.
 4. Re-run `npm run verify`.
 
-Genuine GitHub README screenshots are used for `jarvisai`, the Scouts app and the Scouts SQL tool. Other non-portrait items are concept illustrations, not event photography.
+Gallery cards and timeline details use fixed-size empty slots so every box stays uniform until images are added manually.
 
 ## Verified records
 

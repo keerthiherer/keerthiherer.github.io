@@ -1,13 +1,11 @@
 import { initCoreInteractions } from "./js/interactions.js";
 import { initModalControls } from "./js/modal.js";
 import { loadJSON } from "./js/data.js";
-import { initGallery, renderEventGallery } from "./js/gallery.js";
-import { initEvent } from "./js/events.js";
+import { initGallery } from "./js/gallery.js";
 import { initSocialFeed } from "./js/social-feed.js";
 
 const defaults = {
     gallery: { categories: [], items: [] },
-    events: null,
     social: {
         endpoint: "",
         maxPosts: 4,
@@ -32,17 +30,12 @@ async function load(path, fallback) {
 }
 
 async function start() {
-    const [gallery, events, social] = await Promise.all([
+    const [gallery, social] = await Promise.all([
         load("assets/data/gallery.json", defaults.gallery),
-        load("assets/data/events.json", defaults.events),
         load("assets/data/social-feed.json", defaults.social)
     ]);
 
     initGallery(gallery);
-    initEvent(events);
-    if (Array.isArray(gallery.items) && events?.singaporeIndiaHackathon) {
-        renderEventGallery(gallery.items, events.singaporeIndiaHackathon.galleryCategory);
-    }
     await initSocialFeed(social);
 }
 
