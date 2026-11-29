@@ -3,2132 +3,651 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keerthibalan G - Electronics & Communication Engineer</title>
-    <meta name="description" content="Keerthibalan G — Electronics & Communication Engineer specializing in Web Development, Embedded Systems, IoT, and AI.">
+    <title>Keerthibalan G | Electronics &amp; Communication Engineer</title>
+    <meta name="description" content="Keerthibalan G is an Electronics &amp; Communication Engineer working across embedded systems, Edge AI, IoT, hardware R&amp;D and product innovation. Founder &amp; CEO of Melouz.">
     <meta name="author" content="Keerthibalan G">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#070d14">
+    <link rel="canonical" href="https://keerthiherer.github.io/">
 
-    <meta property="og:title" content="Keerthibalan G - Portfolio">
-    <meta property="og:description" content="Electronics & Communication Engineer specializing in Web Development, Embedded Systems, IoT, and AI">
+    <meta property="og:title" content="Keerthibalan G | Electronics &amp; Communication Engineer">
+    <meta property="og:description" content="Engineering intelligent hardware and AI-powered products. Embedded systems, Edge AI, IoT, PCB design and hardware R&amp;D.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://keerthiherer.github.io/">
+    <meta property="og:image" content="https://keerthiherer.github.io/profile.jpeg">
+    <meta property="og:image:alt" content="Portrait of Keerthibalan G">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Keerthibalan G | Electronics &amp; Communication Engineer">
+    <meta name="twitter:description" content="Engineering intelligent hardware and AI-powered products. Embedded systems, Edge AI, IoT, PCB design and hardware R&amp;D.">
+    <meta name="twitter:image" content="https://keerthiherer.github.io/profile.jpeg">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="profile.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script async src="https://www.instagram.com/embed.js"></script>
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            /* Brand Palette — refined, professional */
-            --primary: #E8590C;
-            --primary-dark: #C2410C;
-            --secondary: #15803D;
-            --accent: #0EA5E9;
-
-            --bg-primary: #FFFFFF;
-            --bg-secondary: #F6F7F9;
-            --bg-tertiary: #EEF1F6;
-
-            --text-primary: #111827;
-            --text-secondary: #4B5563;
-            --text-tertiary: #6B7280;
-
-            --border-color: #E5E7EB;
-
-            --shadow-sm: 0 2px 8px rgba(16,24,40,0.06);
-            --shadow-md: 0 8px 24px rgba(16,24,40,0.10);
-            --shadow-lg: 0 20px 48px rgba(16,24,40,0.15);
-
-            --radius: 16px;
-            --grad: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            --grad-soft: linear-gradient(135deg, rgba(232,89,12,0.08), rgba(21,128,61,0.08));
-
-            --header-h: 72px;
-        }
-
-        [data-theme="dark"] {
-            --bg-primary: #0B0F19;
-            --bg-secondary: #111827;
-            --bg-tertiary: #1F2937;
-            --text-primary: #F9FAFB;
-            --text-secondary: #CBD5E1;
-            --text-tertiary: #94A3B8;
-            --border-color: #2D3748;
-            --primary: #F97316;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.5);
-            --shadow-md: 0 8px 24px rgba(0,0,0,0.6);
-            --shadow-lg: 0 20px 48px rgba(0,0,0,0.7);
-            --grad-soft: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(14,165,233,0.12));
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-primary);
-            background-color: var(--bg-primary);
-            line-height: 1.7;
-            overflow-x: hidden;
-            transition: background-color .4s ease, color .4s ease;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        ::selection { background: var(--primary); color: #fff; }
-
-        /* ============ Forge background scene ============ */
-        #forgeCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            display: block;
-            background: radial-gradient(ellipse at 50% 70%, #1b1410 0%, #0a0806 60%, #050403 100%);
-        }
-        body.has-forge { background-color: #0c0a08; }
-
-        /* cinematic vignette over the forge for readability */
-        #forge-vignette {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(ellipse at 50% 60%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%),
-                linear-gradient(to bottom, rgba(10,8,6,0.35) 0%, rgba(10,8,6,0) 12%, rgba(10,8,6,0) 85%, rgba(8,6,5,0.5) 100%);
-            opacity: 0;
-            transition: opacity .8s ease;
-        }
-        body.has-forge #forge-vignette { opacity: 1; }
-
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(var(--primary), var(--secondary));
-            border-radius: 10px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ============ Scroll progress bar ============ */
-        #scrollProgress {
-            position: fixed;
-            top: 0; left: 0;
-            height: 3px;
-            width: 0%;
-            background: var(--grad);
-            z-index: 1100;
-        }
-
-        /* ============ Cursor glow (desktop only) ============ */
-        @media (hover: hover) and (pointer: fine) {
-            body { cursor: auto; }
-            #cursorGlow {
-                position: fixed;
-                width: 450px; height: 450px;
-                border-radius: 50%;
-                background: radial-gradient(circle, rgba(232,89,12,0.08), transparent 60%);
-                pointer-events: none;
-                transform: translate(-50%, -50%);
-                z-index: 0;
-                transition: opacity .3s ease;
-            }
-        }
-
-        /* ============ Navigation ============ */
-        header {
-            position: sticky;
-            top: 0;
-            height: var(--header-h);
-            background: color-mix(in srgb, var(--bg-secondary) 85%, transparent);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            transition: box-shadow .3s ease;
-        }
-
-        header.scrolled { box-shadow: var(--shadow-md); }
-
-        .nav-content {
-            height: var(--header-h);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            background: var(--grad);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            z-index: 1002;
-        }
-
-        .logo-mark {
-            width: 38px; height: 38px;
-            border-radius: 10px;
-            background: var(--grad);
-            color: #fff;
-            display: grid;
-            place-items: center;
-            font-size: 15px;
-            font-weight: 800;
-            -webkit-text-fill-color: #fff;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 500;
-            font-size: 15px;
-            transition: color .3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover { color: var(--primary); }
-        .nav-links a.active { color: var(--primary); }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -6px; left: 0;
-            height: 2px; width: 0;
-            background: var(--grad);
-            transition: width .3s ease;
-            border-radius: 2px;
-        }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-
-        .theme-toggle {
-            background: var(--grad-soft);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            width: 44px; height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            transition: transform .4s ease, box-shadow .3s ease;
-            box-shadow: var(--shadow-sm);
-        }
-        .theme-toggle:hover { transform: rotate(30deg) scale(1.08); box-shadow: var(--shadow-md); }
-        .theme-toggle svg { width: 20px; height: 20px; }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            z-index: 1002;
-            padding: 8px;
-        }
-        .hamburger span {
-            width: 26px; height: 2.5px;
-            background: var(--text-primary);
-            border-radius: 3px;
-            transition: all .3s ease;
-        }
-        .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-
-        /* ============ Buttons ============ */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px 28px;
-            border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
-            text-decoration: none;
-            position: relative;
-            overflow: hidden;
-        }
-        .btn svg { width: 18px; height: 18px; }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-            transition: left .5s ease;
-        }
-        .btn:hover::before { left: 100%; }
-
-        .btn-primary {
-            background: var(--grad);
-            color: #fff;
-            box-shadow: var(--shadow-md);
-        }
-        .btn-primary:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-        .btn-secondary:hover { background: var(--primary); color: #fff; transform: translateY(-4px); }
-
-        /* ============ Section scaffolding ============ */
-        section { position: relative; padding: 110px 0; scroll-margin-top: var(--header-h); z-index: 1; }
-
-        .about, .gallery, .updates, .projects, .achievements, .contact {
-            background: color-mix(in srgb, var(--bg-secondary) 84%, transparent);
-        }
-        .projects, .achievements, .contact { background: color-mix(in srgb, var(--bg-primary) 84%, transparent); }
-
-        .section-title {
-            font-size: 40px;
-            font-weight: 800;
-            text-align: center;
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 56px;
-            font-size: 16px;
-        }
-
-        .section-label {
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        /* ============ Hero ============ */
-        .hero {
-            min-height: calc(100vh - var(--header-h));
-            display: flex;
-            align-items: center;
-            padding: 80px 0;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 85% 20%, rgba(232,89,12,0.12), transparent 40%),
-                radial-gradient(circle at 15% 85%, rgba(21,128,61,0.10), transparent 40%),
-                color-mix(in srgb, var(--bg-primary) 76%, transparent);
-        }
-
-        .grid-bg {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(var(--border-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-            background-size: 60px 60px;
-            opacity: 0.35;
-            -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
-            mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
-            transition: background-color .4s ease;
-        }
-
-        .floating-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            opacity: 0.5;
-            pointer-events: none;
-            animation: blobFloat 12s ease-in-out infinite alternate;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            align-items: center;
-            gap: 60px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--grad-soft);
-            border: 1px solid var(--border-color);
-            border-radius: 100px;
-            padding: 8px 16px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-        .hero-badge .dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--secondary);
-            animation: blinkDot 1.8s ease-in-out infinite;
-        }
-
-        .hero-text h1 {
-            font-size: 54px;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -1px;
-            margin-bottom: 8px;
-        }
-        .hero-text h1 .grad-text {
-            background: var(--grad);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .typed-row {
-            font-size: 20px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            min-height: 32px;
-            margin-bottom: 20px;
-        }
-        .typed-row .typed { color: var(--primary); font-weight: 600; }
-        .typed-row .caret {
-            display: inline-block;
-            width: 2px;
-            height: 22px;
-            background: var(--primary);
-            margin-left: 3px;
-            vertical-align: middle;
-            animation: caretBlink 0.8s step-end infinite;
-        }
-
-        .hero-text p.desc {
-            color: var(--text-secondary);
-            font-size: 16px;
-            margin-bottom: 34px;
-            max-width: 460px;
-        }
-
-        .cta-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
-
-        .hero-stats {
-            display: flex;
-            gap: 40px;
-            margin-top: 44px;
-            flex-wrap: wrap;
-        }
-        .stat { text-align: left; }
-        .stat .num {
-            font-size: 32px;
-            font-weight: 800;
-            background: var(--grad);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .stat .lbl { font-size: 13px; color: var(--text-tertiary); }
-
-        /* Hero profile card */
-        .hero-image { position: relative; perspective: 1200px; }
-        .tilt-frame {
-            transform-style: preserve-3d;
-            transition: transform .3s ease;
-            position: relative;
-        }
-        .tilt-frame img {
-            width: 100%;
-            max-width: 420px;
-            margin: 0 auto;
-            display: block;
-            border-radius: 24px;
-            box-shadow: var(--shadow-lg);
-            border: 4px solid var(--bg-primary);
-        }
-
-        .hero-float-chip {
-            position: absolute;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 18px;
-            box-shadow: var(--shadow-md);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            z-index: 3;
-            animation: chipFloat 5s ease-in-out infinite;
-        }
-        .hero-float-chip svg { width: 20px; height: 20px; color: var(--primary); }
-        .chip-1 { top: 30px; left: -20px; }
-        .chip-2 { bottom: 60px; right: -10px; animation-delay: 1.2s; }
-        .chip-3 { bottom: -10px; left: 40px; animation-delay: 2s; }
-
-        /* ============ Generic card 3D tilt ============ */
-        .tilt-3d { transition: transform .2s ease, box-shadow .3s ease; transform-style: preserve-3d; }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity .7s ease, transform .7s ease;
-        }
-        .reveal.in-view { opacity: 1; transform: none; }
-
-        .reveal-left { transform: translateX(-50px); }
-        .reveal-right { transform: translateX(50px); }
-        .reveal-scale { transform: scale(0.9); }
-        .reveal-left.in-view, .reveal-right.in-view, .reveal-scale.in-view { transform: none; }
-
-        /* ============ About ============ */
-        .about { background: color-mix(in srgb, var(--bg-secondary) 86%, transparent); }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .about-visual {
-            position: sticky;
-            top: 120px;
-        }
-
-        .about-tabs {
-            display: flex;
-            gap: 0;
-            background: var(--bg-primary);
-            border-radius: 12px;
-            padding: 6px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 40px;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            background: transparent;
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--text-tertiary);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all .3s ease;
-        }
-        .tab-btn.active { background: var(--grad); color: #fff; box-shadow: var(--shadow-sm); }
-
-        .tab-panel { display: none; animation: fadeUp .5s ease; }
-        .tab-panel.active { display: block; }
-
-        .about-text h3 { font-size: 22px; margin-bottom: 16px; }
-        .about-text p { color: var(--text-secondary); margin-bottom: 16px; }
-
-        .skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-
-        .skill-item {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--primary);
-            border-radius: 12px;
-            padding: 18px 20px;
-            transition: transform .3s ease, box-shadow .3s ease;
-        }
-        .skill-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-        .skill-item svg { width: 20px; height: 20px; color: var(--primary); margin-bottom: 8px; }
-        .skill-item h4 { font-size: 15px; margin-bottom: 4px; }
-        .skill-item p { font-size: 13px; color: var(--text-tertiary); margin: 0; }
-
-        /* skill bars */
-        .skill-bars { display: flex; flex-direction: column; gap: 22px; margin-top: 24px; }
-        .skill-row { }
-        .skill-row .top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
-        .bar { height: 10px; background: var(--bg-tertiary); border-radius: 10px; overflow: hidden; }
-        .bar .fill {
-            height: 100%;
-            width: 0;
-            background: var(--grad);
-            border-radius: 10px;
-            transition: width 1.2s ease;
-        }
-
-        /* ============ Projects ============ */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-        }
-
-        .project-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: transform .3s ease, box-shadow .3s ease;
-        }
-        .project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
-        .project-card:hover .project-image svg { transform: scale(1.1) rotate(8deg); }
-
-        .project-image {
-            height: 160px;
-            display: grid;
-            place-items: center;
-            background: var(--grad-soft);
-            position: relative;
-            overflow: hidden;
-        }
-        .project-image::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 60%);
-            opacity: 0;
-            transition: opacity .4s ease;
-        }
-        .project-card:hover .project-image::before { opacity: 1; }
-        .project-image svg { width: 56px; height: 56px; color: var(--primary); transition: transform .4s ease; }
-
-        .project-content { padding: 26px; }
-        .project-content h3 { font-size: 19px; margin-bottom: 10px; }
-        .project-content p { color: var(--text-tertiary); font-size: 14px; margin-bottom: 18px; }
-
-        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag {
-            background: var(--grad-soft);
-            color: var(--primary);
-            border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-            padding: 5px 12px;
-            border-radius: 100px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        /* ============ Gallery ============ */
-        .gallery { background: color-mix(in srgb, var(--bg-secondary) 86%, transparent); }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            perspective: 1200px;
-        }
-
-        .gallery-item { position: relative; height: 320px; cursor: pointer; }
-        .gallery-card {
-            position: relative;
-            width: 100%; height: 100%;
-            transform-style: preserve-3d;
-            transition: transform .6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .3s ease;
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-        }
-
-        /* Tilt cards: gentle 3D tilt driven by JS on mouse move */
-        .gallery-item:not(.flip) .gallery-card { transition: transform .25s ease, box-shadow .3s ease; }
-
-        /* Flip cards: rotate the whole card 180deg to reveal the back cleanly */
-        .gallery-item.flip .gallery-card { transition: transform .7s cubic-bezier(0.4, 0, 0.2, 1); }
-        .gallery-item.flip:hover .gallery-card,
-        .gallery-item.flip.is-flipped .gallery-card,
-        .gallery-item.flip.is-flipped .gallery-card .gallery-back { transform: rotateY(180deg); }
-
-        .gallery-front, .gallery-back {
-            position: absolute;
-            inset: 0;
-            border-radius: var(--radius);
-            overflow: hidden;
-            display: flex;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            pointer-events: none;
-        }
-
-        .gallery-front {
-            background: var(--grad);
-            color: #fff;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 26px;
-        }
-        .gallery-front .g-icon { font-size: 40px; margin-bottom: auto; padding-top: 20px; color: rgba(255,255,255,0.95); }
-        .gallery-front .skeu {
-            position: absolute;
-            top: -40px; left: -40px;
-            right: -40px;
-            height: 70%;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 55%);
-        }
-        .gallery-front h3 { font-size: 22px; margin-top: 12px; position: relative; }
-        .gallery-front p { font-size: 13px; opacity: 0.9; position: relative; }
-
-        .gallery-back {
-            background: var(--bg-primary);
-            transform: rotateY(180deg);
-            flex-direction: column;
-            justify-content: center;
-            padding: 26px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            -webkit-transform: rotateY(180deg);
-        }
-        .gallery-back h4 { color: var(--primary); margin-bottom: 12px; font-size: 18px; }
-        .gallery-back p { color: var(--text-tertiary); font-size: 14px; }
-
-        /* ============ Achievements ============ */
-        .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-
-        .achievement-card {
-            position: relative;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 34px 28px;
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-            transition: transform .3s ease, box-shadow .3s ease;
-        }
-        .achievement-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-lg); }
-
-        .achievement-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: var(--grad);
-        }
-        .achievement-card.gold::after {
-            content: '';
-            position: absolute;
-            top: -30%; right: -30%;
-            width: 160px; height: 160px;
-            background: radial-gradient(circle, rgba(232,89,12,0.15), transparent 70%);
-            border-radius: 50%;
-        }
-
-        .ach-icon {
-            width: 60px; height: 60px;
-            margin: 0 auto 18px;
-            border-radius: 14px;
-            background: var(--grad-soft);
-            display: grid;
-            place-items: center;
-        }
-        .ach-icon svg { width: 28px; height: 28px; color: var(--primary); }
-
-        .achievement-card h3 { font-size: 18px; margin-bottom: 8px; }
-        .achievement-card p { color: var(--text-tertiary); font-size: 14px; }
-        .achievement-id {
-            margin-top: 18px;
-            padding-top: 16px;
-            border-top: 1px dashed var(--border-color);
-            font-size: 12px;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* ============ Updates / posts ============ */
-        .updates { background: color-mix(in srgb, var(--bg-secondary) 86%, transparent); }
-        .updates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-        .updates-col h3 {
-            font-size: 20px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .updates-col h3 svg { width: 22px; height: 22px; color: var(--primary); }
-
-        .post-card {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 26px;
-            margin-bottom: 20px;
-            transition: transform .3s ease, box-shadow .3s ease;
-        }
-        .post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-        .post-card h4 { font-size: 16px; margin-bottom: 6px; }
-        .post-card .meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 12px; display: flex; gap: 14px; }
-        .post-card .post-content { font-size: 14px; color: var(--text-secondary); }
-
-        .instagram-embed-wrapper { margin-bottom: 20px; }
-        .instagram-embed-wrapper blockquote { margin: 0 !important; padding: 0 !important; }
-
-        /* ============ Contact ============ */
-        .contact-content { max-width: 680px; margin: 0 auto; text-align: center; }
-        .contact-intro { color: var(--text-secondary); font-size: 16px; margin-bottom: 44px; }
-
-        .social-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-
-        .social-link {
-            width: 88px; height: 88px;
-            border-radius: 22px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--primary);
-            display: grid;
-            place-items: center;
-            text-decoration: none;
-            transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
-            box-shadow: var(--shadow-sm);
-        }
-        .social-link svg { width: 34px; height: 34px; }
-        .social-link:hover {
-            transform: translateY(-10px) scale(1.05);
-            background: var(--grad);
-            color: #fff;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .contact-actions { margin-top: 40px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-
-        /* ============ Footer ============ */
-        footer {
-            border-top: 1px solid var(--border-color);
-            background: var(--bg-secondary);
-            padding: 36px 0;
-            text-align: center;
-            color: var(--text-tertiary);
-            font-size: 14px;
-        }
-        footer .brand { font-weight: 700; color: var(--text-primary); }
-
-        /* ============ Keyframes ============ */
-        @keyframes blinkDot {
-            0%,100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-        @keyframes caretBlink {
-            0%,100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        @keyframes chipFloat {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-        @keyframes blobFloat {
-            0% { transform: translate(0,0) scale(1); }
-            100% { transform: translate(30px,-50px) scale(1.2); }
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: none; }
-        }
-
-        /* ============ Responsive ============ */
-        @media (max-width: 1024px) {
-            .hero-text h1 { font-size: 44px; }
-            .projects-grid, .achievements-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 860px) {
-            .hamburger { display: flex; }
-
-            .nav-links {
-                position: fixed;
-                top: 0; right: 0;
-                height: 100vh;
-                width: min(320px, 80vw);
-                flex-direction: column;
-                justify-content: center;
-                gap: 2rem;
-                background: var(--bg-primary);
-                border-left: 1px solid var(--border-color);
-                box-shadow: var(--shadow-lg);
-                transform: translateX(100%);
-                transition: transform .4s ease;
-                z-index: 1001;
-            }
-            .nav-links.open { transform: translateX(0); }
-            .nav-links a { font-size: 18px; }
-
-            .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
-            .hero-text .typed-row, .hero-text p.desc { margin-left: auto; margin-right: auto; }
-            .cta-buttons, .hero-stats { justify-content: center; }
-            .tilt-frame img { margin: 0 auto; }
-            .chip-1 { left: 0; }
-            .chip-2 { right: 0; }
-
-            .about-grid { grid-template-columns: 1fr; }
-            .about-visual { position: static; }
-
-            .updates-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 600px) {
-            section { padding: 80px 0; }
-            .hero-text h1 { font-size: 34px; }
-            .typed-row { font-size: 17px; }
-            .section-title { font-size: 30px; }
-            .skills-list, .about .skills-list { grid-template-columns: 1fr; }
-            .projects-grid, .achievements-grid, .gallery-grid { grid-template-columns: 1fr; }
-            .hero-stats { gap: 24px; }
-            .social-link { width: 72px; height: 72px; }
-            .gallery-item { height: 280px; }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <div id="scrollProgress"></div>
-    <div id="cursorGlow" aria-hidden="true"></div>
-    <canvas id="forgeCanvas" aria-hidden="true"></canvas>
-    <div id="forge-vignette" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- ============ Navigation ============ -->
-    <header id="siteHeader">
-        <div class="container nav-content">
-            <a class="logo" href="#hero">
-                <span class="logo-mark">KG</span>
-                <span>Keerthibalan</span>
+    <div class="lab-bg" aria-hidden="true">
+        <div class="lab-grid"></div>
+        <div class="lab-glow lab-glow-a"></div>
+        <div class="lab-glow lab-glow-b"></div>
+        <svg class="lab-traces" viewBox="0 0 1200 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <path d="M-40 180H210L250 140H470L510 180H760L800 220H1240" />
+            <path d="M-40 610H160L200 570H430L470 610H690L730 650H1240" />
+            <path d="M180 -40V120L220 160V390L180 430V940" />
+            <path d="M980 -40V260L940 300V560L980 600V940" />
+            <circle cx="250" cy="140" r="5" />
+            <circle cx="510" cy="180" r="5" />
+            <circle cx="730" cy="650" r="5" />
+            <circle cx="940" cy="300" r="5" />
+        </svg>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-shell">
+            <a class="brand" href="#top" aria-label="Keerthibalan G, back to top">
+                <span class="brand-chip" aria-hidden="true">KG</span>
+                <span class="brand-copy">
+                    <strong>KEERTHIBALAN.G</strong>
+                    <small>ECE // HARDWARE LAB</small>
+                </span>
             </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#updates">Updates</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div style="display:flex; align-items:center; gap:12px;">
-                <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+
+            <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#expertise">Expertise</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#melouz">Melouz</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
                 </button>
-                <button class="hamburger" id="hamburger" aria-label="Menu">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNav" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
     </header>
 
-    <main>
-        <!-- ============ Hero ============ -->
-        <section id="hero" class="hero">
-            <div class="grid-bg"></div>
-            <div class="floating-blob" style="background: rgba(232,89,12,0.5); width: 340px; height: 340px; top: 10%; left: -80px;"></div>
-            <div class="floating-blob" style="background: rgba(14,165,233,0.4); width: 280px; height: 280px; bottom: 5%; right: -60px; animation-delay: 2s;"></div>
+    <main id="main">
+        <section class="section hero" id="top" data-scene="signal" aria-labelledby="heroTitle">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal in-view">
+                    <p class="eyebrow"><span class="pulse-dot"></span> Engineering laboratory // Portfolio 2026</p>
+                    <h1 id="heroTitle">Hi, I'm <span class="gradient-text">Keerthibalan G.</span></h1>
+                    <p class="hero-headline">Engineering Intelligent Hardware.<br><span>Building AI-Powered Products.</span></p>
+                    <p class="hero-lead">Electronics &amp; Communication Engineer working across embedded systems, Edge AI, IoT, hardware R&amp;D and product innovation.</p>
 
-            <div class="container">
-                <div class="hero-content">
-                    <div class="hero-text reveal in-view">
-                        <span class="hero-badge"><span class="dot"></span> Available for opportunities</span>
-                        <h1>Hi, I'm <span class="grad-text">Keerthibalan G</span></h1>
-                        <div class="typed-row">
-                            <span class="typed" id="typed"></span><span class="caret"></span>
-                        </div>
-                        <p class="desc">Electronics & Communication Engineer building intelligent products at the intersection of hardware, software, and artificial intelligence — from embedded IoT systems to full-stack platforms.</p>
-                        <div class="cta-buttons">
-                            <a class="btn btn-primary" href="#contact" data-scroll>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
-                                Get in Touch
-                            </a>
-                            <a class="btn btn-secondary" href="#projects" data-scroll>View My Work</a>
-                        </div>
-                        <div class="hero-stats">
-                            <div class="stat"><div class="num" data-count="6">0</div><div class="lbl">Projects Built</div></div>
-                            <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Awards Won</div></div>
-                            <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Years Coding</div></div>
-                        </div>
+                    <p class="hero-role"><span class="mono-label">CURRENT FOCUS</span><span id="typed">Embedded systems &amp; intelligent hardware</span><span class="caret" aria-hidden="true"></span></p>
+
+                    <ul class="chip-row">
+                        <li>Hardware R&amp;D</li>
+                        <li>Edge AI / TinyML</li>
+                        <li>IoT Systems</li>
+                        <li>Product Development</li>
+                    </ul>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects">View Projects <span aria-hidden="true">↘</span></a>
+                        <a class="btn btn-outline" href="#contact">Contact Me</a>
+                        <a class="btn btn-ghost" href="https://github.com/keerthiherer" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                            GitHub
+                        </a>
+                        <a class="btn btn-ghost" href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8H3v13h3.5V8Zm1.8-3.3a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 13.2c0-3.5-1.9-5.1-4.4-5.1a3.8 3.8 0 0 0-3.4 1.9V8H10v13h3.2v-6.3c0-1.7.9-2.7 2.3-2.7 1.3 0 2 .9 2 2.7V21H21v-7.8Z"/></svg>
+                            LinkedIn
+                        </a>
                     </div>
 
-                    <div class="hero-image reveal in-view" style="animation-delay:.15s">
-                        <div class="tilt-frame" id="tiltFrame">
-                            <img src="profile.jpeg" alt="Keerthibalan G" onerror="this.style.opacity='0.4'">
-                            <div class="hero-float-chip chip-1">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 9 8 6M16 9l-8 6"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg>
-                                IoT Developer
-                            </div>
-                            <div class="hero-float-chip chip-2">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                                SIH 2025 Winner
-                            </div>
-                            <div class="hero-float-chip chip-3">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-                                Full-Stack
-                            </div>
+                    <ul class="hero-signals">
+                        <li><b>SIH 2025</b> Hardware Edition Winner</li>
+                        <li><b>Melouz</b> Founder &amp; CEO</li>
+                        <li><b>iTNT</b> Pathfinder, Cohort 7</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal in-view" aria-hidden="true">
+                    <div class="scope-frame">
+                        <div class="scope-bar">
+                            <span>LAB SCOPE // 001</span>
+                            <span class="scope-live"><i></i> SIGNAL LIVE</span>
+                        </div>
+                        <svg class="board-art" viewBox="0 0 520 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="chipFill" x1="170" y1="125" x2="350" y2="305" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#122d3e"/>
+                                    <stop offset="1" stop-color="#0a1724"/>
+                                </linearGradient>
+                                <linearGradient id="traceStroke" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#45d8ff" stop-opacity="0"/>
+                                    <stop offset="0.5" stop-color="#45d8ff"/>
+                                    <stop offset="1" stop-color="#6cf7a8" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="1" y="1" width="518" height="428" rx="18" stroke="rgba(135,190,215,.2)"/>
+                            <g class="trace-lines" stroke="url(#traceStroke)" stroke-width="2" stroke-linecap="round">
+                                <path d="M22 92H92L122 122H170"/>
+                                <path d="M498 118H420L390 148H350"/>
+                                <path d="M22 276H96L130 242H170"/>
+                                <path d="M498 294H418L382 258H350"/>
+                                <path d="M70 410V366L104 332V300"/>
+                                <path d="M450 410V360L416 326V300"/>
+                            </g>
+                            <g stroke="#6cf7a8" stroke-width="2">
+                                <path d="M186 116V96H224"/>
+                                <path d="M278 116V96H316"/>
+                                <path d="M186 314V334H224"/>
+                                <path d="M278 314V334H316"/>
+                            </g>
+                            <rect x="170" y="125" width="180" height="180" rx="16" fill="url(#chipFill)" stroke="#6cf7a8" stroke-opacity=".6" stroke-width="2"/>
+                            <rect x="192" y="147" width="136" height="136" rx="10" stroke="#45d8ff" stroke-opacity=".35"/>
+                            <text x="260" y="207" text-anchor="middle" fill="#e9f4f7" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">MCU</text>
+                            <text x="260" y="230" text-anchor="middle" fill="#6cf7a8" font-family="IBM Plex Mono, monospace" font-size="11">EDGE INFERENCE</text>
+                            <text x="260" y="251" text-anchor="middle" fill="#9fb4c4" font-family="IBM Plex Mono, monospace" font-size="10">SENSE · COMPUTE · ACT</text>
+                            <g class="pin-bank" stroke="#45d8ff" stroke-opacity=".55" stroke-width="2">
+                                <path d="M170 152H150M170 176H150M170 200H150M170 224H150M170 248H150M170 272H150"/>
+                                <path d="M350 152H370M350 176H370M350 200H370M350 224H370M350 248H370M350 272H370"/>
+                            </g>
+                            <g fill="#6cf7a8" class="leds">
+                                <circle cx="122" cy="122" r="5"/>
+                                <circle cx="390" cy="148" r="5"/>
+                                <circle cx="130" cy="242" r="5"/>
+                                <circle cx="382" cy="258" r="5"/>
+                            </g>
+                            <g fill="#9fb4c4" font-family="IBM Plex Mono, monospace" font-size="10">
+                                <text x="24" y="78">SENSOR BUS</text>
+                                <text x="400" y="106">I2C / SPI</text>
+                                <text x="24" y="264">POWER</text>
+                                <text x="410" y="282">TELEMETRY</text>
+                                <text x="24" y="392">GND</text>
+                                <text x="430" y="392">VCC 3V3</text>
+                            </g>
+                            <path class="waveform" d="M22 350H78L92 322L106 378L122 336L136 350H210L224 318L238 382L254 350H320L334 330L348 370L364 350H498" stroke="#6cf7a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="scope-foot">
+                            <span>CH1 <b>3.3 V</b></span>
+                            <span>CH2 <b>I2C</b></span>
+                            <span>MODE <b>EMBEDDED</b></span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ============ About ============ -->
-        <section id="about" class="about">
+        <section class="section" id="about" data-scene="architecture" aria-labelledby="aboutTitle">
+            <span class="section-index" aria-hidden="true">01 / ABOUT</span>
             <div class="container">
-                <div class="section-label">About Me</div>
-                <h2 class="section-title">Who I Am & What I Do</h2>
-                <p class="section-sub">An engineer driven by curiosity — turning ideas into functional, real-world solutions.</p>
+                <div class="section-head reveal">
+                    <p class="eyebrow">System overview</p>
+                    <h2 id="aboutTitle">About Me</h2>
+                    <p class="section-sub">Hardware-first engineering, from schematic to deployed intelligence.</p>
+                </div>
 
                 <div class="about-grid">
-                    <div class="about-visual reveal reveal-left">
-                        <div class="about-tabs">
-                            <button class="tab-btn active" data-tab="who">Who I Am</button>
-                            <button class="tab-btn" data-tab="skills">Skills</button>
-                            <button class="tab-btn" data-tab="languages">Stack</button>
+                    <div class="about-panel reveal">
+                        <div class="panel-tabs" role="tablist" aria-label="About information">
+                            <button class="tab-btn is-active" type="button" role="tab" id="tabProfile" aria-selected="true" aria-controls="panelProfile" data-tab="profile">Profile</button>
+                            <button class="tab-btn" type="button" role="tab" id="tabFocus" aria-selected="false" aria-controls="panelFocus" data-tab="focus" tabindex="-1">Focus</button>
+                            <button class="tab-btn" type="button" role="tab" id="tabStack" aria-selected="false" aria-controls="panelStack" data-tab="stack" tabindex="-1">Stack</button>
                         </div>
 
-                        <div class="tab-panel active" id="tab-who">
-                            <div class="about-text">
-                                <h3>Electronics & Communication Engineer</h3>
-                                <p>I'm Keerthibalan G, an engineer passionate about creating solutions that bridge the physical and digital worlds. I specialize in full-stack web development, embedded systems, and IoT technologies.</p>
-                                <p>I've won hackathons including <strong>SIH 2025 Hardware Edition</strong> and filed patents for innovative IoT solutions. My focus is applying AI and automation to solve meaningful problems.</p>
-                                <p>I thrive on collaboration, clear communication, and delivering quality results under pressure — from responsive apps to real-time hardware deployments.</p>
-                            </div>
+                        <div class="tab-panel is-active" id="panelProfile" role="tabpanel" aria-labelledby="tabProfile">
+                            <blockquote class="intro-quote">I am an Electronics and Communication Engineer passionate about building intelligent products at the intersection of electronics, embedded systems, artificial intelligence and software.</blockquote>
+                            <p>My work spans hardware prototyping, PCB and circuit design, Edge AI, TinyML, IoT systems, automation and full-stack product development. I enjoy turning complex engineering challenges into practical, scalable solutions.</p>
+                            <p>I am also the Founder &amp; CEO of Melouz, where I work on smart audio hardware, embedded intelligence and product systems.</p>
                         </div>
 
-                        <div class="tab-panel" id="tab-skills">
-                            <div class="skill-bars">
-                                <div class="skill-row">
-                                    <div class="top"><span>Embedded Systems</span><span>92%</span></div>
-                                    <div class="bar"><div class="fill" data-width="92"></div></div>
-                                </div>
-                                <div class="skill-row">
-                                    <div class="top"><span>IoT Solutions</span><span>88%</span></div>
-                                    <div class="bar"><div class="fill" data-width="88"></div></div>
-                                </div>
-                                <div class="skill-row">
-                                    <div class="top"><span>Circuit &amp; PCB Design</span><span>82%</span></div>
-                                    <div class="bar"><div class="fill" data-width="82"></div></div>
-                                </div>
-                                <div class="skill-row">
-                                    <div class="top"><span>AI &amp; Machine Learning</span><span>76%</span></div>
-                                    <div class="bar"><div class="fill" data-width="76"></div></div>
-                                </div>
-                                <div class="skill-row">
-                                    <div class="top"><span>Web Development</span><span>70%</span></div>
-                                    <div class="bar"><div class="fill" data-width="70"></div></div>
-                                </div>
-                            </div>
+                        <div class="tab-panel" id="panelFocus" role="tabpanel" aria-labelledby="tabFocus" hidden>
+                            <ul class="focus-list">
+                                <li><span>01</span><div><strong>Hardware prototyping</strong><small>Sensing, signal conditioning, schematic capture and PCB workflows.</small></div></li>
+                                <li><span>02</span><div><strong>Embedded intelligence</strong><small>Edge AI and TinyML model development with real device constraints in mind.</small></div></li>
+                                <li><span>03</span><div><strong>Connected systems</strong><small>IoT telemetry, automation logic and product-level software integration.</small></div></li>
+                            </ul>
                         </div>
 
-                        <div class="tab-panel" id="tab-languages">
-                            <div class="skills-list">
-                                <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 9 8 6M16 9l-8 6"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg>
-                                    <h4>Embedded Systems</h4>
-                                    <p>Arduino, Raspberry Pi, STM32</p>
-                                </div>
-                                <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                    <h4>IoT Hardware</h4>
-                                    <p>Smart Devices, Sensors, MQTT, PCB Design</p>
-                                </div>
-                                <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 2.2 1 4 2.5 5.5.6.6 1 1.4 1 2.5h7c0-1 .4-1.9 1-2.5C18 13 19 11.2 19 9a7 7 0 0 0-7-7z"/><line x1="10" y1="21" x2="14" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                                    <h4>AI &amp; ML</h4>
-                                    <p>TensorFlow, Python, OpenCV</p>
-                                </div>
-                                <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                                    <h4>Languages</h4>
-                                    <p>Python, C/C++</p>
-                                </div>
-                                <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                                    <h4>Web Development</h4>
-                                    <p>React, SQL, MongoDB, Django REST</p>
-                                </div>
-                                <div class="skill-item">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                                    <h4>Tools &amp; Platforms</h4>
-                                    <p>Git, Docker, AWS, Firebase, VS Code</p>
-                                </div>
+                        <div class="tab-panel" id="panelStack" role="tabpanel" aria-labelledby="tabStack" hidden>
+                            <div class="stack-grid">
+                                <div><b>Hardware</b><span>ESP32 · STM32 · Arduino · Raspberry Pi · KiCad</span></div>
+                                <div><b>Intelligence</b><span>Python · OpenCV · TensorFlow · PyTorch · ONNX</span></div>
+                                <div><b>Software</b><span>C/C++ · JavaScript · React · REST APIs · SQL</span></div>
+                                <div><b>Infrastructure</b><span>Git · Linux · Docker · AWS · Firebase</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="about-visual reveal reveal-right" style="position: static;">
-                        <div class="post-card">
-                            <h4>Career Snapshot</h4>
-                            <div class="meta"><span>2018 — Present</span></div>
-                            <p style="font-size:14px; color:var(--text-secondary); margin-bottom:18px;">A timeline of key milestones, achievements, and the journey so far.</p>
-
-                            <div class="skill-bars">
-                                <div class="skill-row">
-                                    <div class="top"><span>Competitive Hackathons</span><span>SIH 2025</span></div>
-                                    <div class="bar"><div class="fill" data-width="60"></div></div>
-                                </div>
-                            </div>
-                            <div class="skill-bars" style="margin-top:18px;">
-                                <div class="skill-row">
-                                    <div class="top"><span>IEEE Research</span><span>Published</span></div>
-                                    <div class="bar"><div class="fill" data-width="45"></div></div>
-                                </div>
-                            </div>
+                    <aside class="about-aside reveal" aria-label="Engineering identity">
+                        <div class="identity-card">
+                            <div class="identity-top"><span>ENGINEERING ID</span><span class="mono-dot"></span></div>
+                            <img src="profile.jpeg" alt="Portrait of Keerthibalan G" width="400" height="400" loading="lazy" decoding="async">
+                            <h3>Keerthibalan G</h3>
+                            <p>Electronics &amp; Communication Engineer</p>
+                            <ul>
+                                <li>Embedded Systems &amp; Hardware R&amp;D</li>
+                                <li>AI &amp; IoT Developer</li>
+                                <li>Founder &amp; CEO, Melouz</li>
+                            </ul>
                         </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <!-- ============ Projects ============ -->
-        <section id="projects" class="projects">
+        <section class="section" id="expertise" data-scene="expertise" aria-labelledby="expertiseTitle">
+            <span class="section-index" aria-hidden="true">02 / EXPERTISE</span>
             <div class="container">
-                <div class="section-label">Portfolio</div>
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-sub">A selection of projects anchored in hardware engineering — embedded systems, IoT, and automation — alongside supporting software.</p>
-
-                <div class="projects-grid" id="projectsGrid">
-                    <div class="project-card tilt-3d reveal">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M2 20l4-8 4 4 6-12 4 16"/><circle cx="16" cy="8" r="2"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>IoT-Enabled Bio-waste Monitor</h3>
-                            <p>Uses bio-degradation to process bio-waste while capturing methane gas, which powers biofuel cells. Includes real-time monitoring with ThingSpeak.</p>
-                            <div class="project-tags">
-                                <span class="tag">ThingSpeak</span>
-                                <span class="tag">Python</span>
-                                <span class="tag">IoT</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.1s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Keerthi AI</h3>
-                            <p>A Python-based AI automation program leveraging speech recognition, web browsing, and third-party APIs for hands-free assistance and automation.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Speech Recognition</span>
-                                <span class="tag">Wolfram Alpha</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.2s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Malware Detection Tool</h3>
-                            <p>A Python-based security tool that identifies malicious file signatures and processes using pattern analysis to improve system security posture.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Security</span>
-                                <span class="tag">Automation</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.3s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Secure Chat Application</h3>
-                            <p>End-to-end encrypted messaging platform with real-time notifications, user authentication, and data privacy compliance built on modern web stacks.</p>
-                            <div class="project-tags">
-                                <span class="tag">Socket.io</span>
-                                <span class="tag">Encryption</span>
-                                <span class="tag">WebSockets</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.4s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 14 2 2 4-4"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Scouts &amp; Guides Software</h3>
-                            <p>A comprehensive application for Bharat Scouts and Guides with a rich GUI featuring images, audio, and video resources. Built as a class 12 investigatory project.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">PyQt5</span>
-                                <span class="tag">GUI</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card tilt-3d reveal" style="transition-delay:.5s">
-                        <div class="project-image">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                        </div>
-                        <div class="project-content">
-                            <h3>Scouts Data Entry SQL</h3>
-                            <p>A Python application for streamlined data entry of Scouts &amp; Guides records, integrated with a MySQL database and an intuitive user interface.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">MySQL</span>
-                                <span class="tag">PyQt5</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="section-head reveal">
+                    <p class="eyebrow">Technical expertise</p>
+                    <h2 id="expertiseTitle">Toolkit &amp; Domains</h2>
+                    <p class="section-sub">Grouped by engineering discipline. Tags show areas I work with — no arbitrary percentage ratings.</p>
+                </div>
+                <div class="skill-grid">
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head"><span>01</span><h3>Hardware &amp; Electronics</h3></div>
+                        <ul class="tag-list">
+                            <li>Embedded Systems</li><li>PCB &amp; Circuit Design</li><li>Electronics Prototyping</li><li>Sensor Integration</li><li>Signal Processing</li><li>Hardware Debugging</li><li>Microcontroller Programming</li>
+                        </ul>
+                    </article>
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head"><span>02</span><h3>Embedded Platforms</h3></div>
+                        <ul class="tag-list">
+                            <li>ESP32</li><li>ESP8266</li><li>Arduino</li><li>STM32</li><li>Raspberry Pi</li><li>LoRa</li><li>GPS</li><li>RFID</li>
+                        </ul>
+                    </article>
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head"><span>03</span><h3>AI &amp; Machine Learning</h3></div>
+                        <ul class="tag-list">
+                            <li>Edge AI</li><li>TinyML</li><li>Computer Vision</li><li>YOLO</li><li>SSD</li><li>Faster R-CNN</li><li>OpenCV</li><li>TensorFlow</li><li>PyTorch</li><li>ONNX</li>
+                        </ul>
+                    </article>
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head"><span>04</span><h3>Software Development</h3></div>
+                        <ul class="tag-list">
+                            <li>Python</li><li>C/C++</li><li>JavaScript</li><li>React</li><li>Backend Development</li><li>REST APIs</li><li>SQL</li><li>MongoDB</li>
+                        </ul>
+                    </article>
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head"><span>05</span><h3>Engineering Tools</h3></div>
+                        <ul class="tag-list">
+                            <li>KiCad</li><li>Altium Designer</li><li>PSpice</li><li>Ansys</li>                            <li>Cadence (where applicable)</li>
+                        </ul>
+                    </article>
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head"><span>06</span><h3>Cloud &amp; Infrastructure</h3></div>
+                        <ul class="tag-list">
+                            <li>AWS</li><li>Firebase</li><li>Docker</li><li>Git</li><li>Linux</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ Gallery ============ -->
-        <section id="gallery" class="gallery">
+        <section class="section" id="projects" data-scene="projects" aria-labelledby="projectsTitle">
+            <span class="section-index" aria-hidden="true">03 / PROJECTS</span>
             <div class="container">
-                <div class="section-label">Showcase</div>
-                <h2 class="section-title">Gallery</h2>
-                <p class="section-sub">Moments from my work — hover to explore the 3D cards and flip them to read more.</p>
+                <div class="section-head reveal">
+                    <p class="eyebrow">Featured projects</p>
+                    <h2 id="projectsTitle">Engineering Work</h2>
+                    <p class="section-sub">Hardware, embedded AI, automation and research. Status labels reflect the current stage — no completion or deployment claims beyond what is stated.</p>
+                </div>
 
-                <div class="gallery-grid" id="galleryGrid">
-                    <div class="gallery-item reveal">
-                        <div class="gallery-card">
-                            <div class="gallery-front">
-                                <div class="skeu"></div>
-                                <div class="g-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-                                <h3>Web Development</h3>
-                                <p>Modern responsive websites</p>
-                            </div>
-                            <div class="gallery-back">
-                                <h4>Web Development</h4>
-                                <p>Creating stunning, responsive web applications using the latest technologies and best practices in modern web development.</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+                    <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-btn" type="button" data-filter="edge-ai" aria-pressed="false">Edge AI</button>
+                    <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+                    <button class="filter-btn" type="button" data-filter="embedded-ai" aria-pressed="false">Embedded AI</button>
+                    <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
+                    <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">Automation</button>
+                    <button class="filter-btn" type="button" data-filter="research" aria-pressed="false">Research</button>
+                </div>
+                <p class="filter-status" id="filterStatus" role="status" aria-live="polite">Showing all 9 projects</p>
 
-                    <div class="gallery-item flip reveal" style="transition-delay:.1s">
-                        <div class="gallery-card">
-                            <div class="gallery-front">
-                                <div class="skeu"></div>
-                                <div class="g-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-                                <h3>IoT Solutions</h3>
-                                <p>Smart device integration</p>
-                            </div>
-                            <div class="gallery-back">
-                                <h4>IoT Solutions</h4>
-                                <p>Designing and implementing Internet of Things solutions for smart homes, industrial applications, and environmental monitoring.</p>
-                            </div>
+                <div class="project-grid" id="projectGrid">
+                    <article class="project-card reveal" data-category="edge-ai">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><span class="status status-ongoing">Ongoing</span></div>
+                        <p class="project-domain">Edge AI / TinyML / Developer Tools</p>
+                        <h3>TinyForge Studio</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> TinyML development requires developers to connect model choices with real device memory, compute and sensor constraints early.</p>
+                            <p><strong>Solution:</strong> A no-code platform concept for hardware-aware model development: target-device selection, a hardware capability database, constraint-aware optimisation, dataset preparation and annotation, training/evaluation, edge deployment planning and YOLO / SSD / Faster R-CNN experimentation.</p>
                         </div>
-                    </div>
+                        <ul class="tag-list"><li>Edge AI</li><li>TinyML</li><li>Computer Vision</li><li>YOLO</li><li>SSD</li><li>Faster R-CNN</li><li>ESP32-CAM</li><li>Arduino Nano 33 BLE Sense</li><li>Raspberry Pi</li></ul>
+                        <div class="card-foot"><span>Engineering platform · not a commercial release</span><span class="card-id">TF-01</span></div>
+                    </article>
 
-                    <div class="gallery-item reveal" style="transition-delay:.2s">
-                        <div class="gallery-card">
-                            <div class="gallery-front">
-                                <div class="skeu"></div>
-                                <div class="g-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 2.2 1 4 2.5 5.5.6.6 1 1.4 1 2.5h7c0-1 .4-1.9 1-2.5C18 13 19 11.2 19 9a7 7 0 0 0-7-7z"/><line x1="10" y1="21" x2="14" y2="21"/></svg></div>
-                                <h3>SIH 2025</h3>
-                                <p>Hardware flashcard</p>
-                            </div>
-                            <div class="gallery-back">
-                                <h4>Smart India Hackathon</h4>
-                                <p>Champion of the SIH 2025 Hardware Edition, developing an award-winning embedded solution recognized on a national stage.</p>
-                            </div>
+                    <article class="project-card reveal" data-category="hardware">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/><path d="M9 14v3M15 14v3"/></svg></span><span class="status status-rd">R&amp;D</span></div>
+                        <p class="project-domain">Hardware / Consumer Electronics / Audio Engineering</p>
+                        <h3>Melouz — Smart Audio Technology</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Wired audio hardware rarely combines tunable acoustics, embedded intelligence and environmental awareness in one product platform.</p>
+                            <p><strong>Solution:</strong> A smart wired headset concept under active hardware R&amp;D at Melouz: hybrid Piezo-Dynamic drivers, physical hardware equalisation, DAC and audio electronics, embedded audio processing, environmental awareness and alert detection, plus on-device AI and hotword research.</p>
                         </div>
-                    </div>
+                        <ul class="tag-list"><li>Piezo-Dynamic Drivers</li><li>Hardware EQ</li><li>DAC</li><li>Audio Electronics</li><li>Embedded Audio</li><li>On-device AI Research</li></ul>
+                        <div class="card-foot"><span>Product R&amp;D · no launch claim</span><a href="#melouz">Startup detail ↗</a></div>
+                    </article>
 
-                    <div class="gallery-item flip reveal" style="transition-delay:.3s">
-                        <div class="gallery-card">
-                            <div class="gallery-front">
-                                <div class="skeu"></div>
-                                <div class="g-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 9 8 6M16 9l-8 6"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/></svg></div>
-                                <h3>Embedded Systems</h3>
-                                <p>Hardware programming</p>
-                            </div>
-                            <div class="gallery-back">
-                                <h4>Embedded Systems</h4>
-                                <p>Programming microcontrollers and embedded devices with C, C++, and Arduino for a variety of applications.</p>
-                            </div>
+                    <article class="project-card reveal" data-category="embedded-ai">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-9 9c0 5 3 8 9 9 6-1 9-4 9-9a9 9 0 0 0-9-9Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg></span><span class="status status-prototype">Prototype</span></div>
+                        <p class="project-domain">Multimodal AI / Embedded Systems · SIH 2026 PS-26230</p>
+                        <h3>BreathGuard</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Intoxication screening in field conditions needs a repeatable workflow that does not rely on a single signal.</p>
+                            <p><strong>Solution:</strong> A multimodal screening prototype combining sensor and data integration with AI-assisted analysis for a real-world screening workflow, developed for Smart India Hackathon 2026 Problem Statement PS-26230.</p>
                         </div>
-                    </div>
+                        <ul class="tag-list"><li>Multimodal AI</li><li>Sensor Integration</li><li>Embedded Systems</li><li>Data Fusion</li><li>Prototype Development</li></ul>
+                        <div class="card-foot"><span>Competition development · no victory claim</span><span class="card-id">BG-26</span></div>
+                    </article>
 
-                    <div class="gallery-item reveal" style="transition-delay:.4s">
-                        <div class="gallery-card">
-                            <div class="gallery-front">
-                                <div class="skeu"></div>
-                                <div class="g-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div>
-                                <h3>Software Engineering</h3>
-                                <p>Clean &amp; scalable code</p>
-                            </div>
-                            <div class="gallery-back">
-                                <h4>Software Engineering</h4>
-                                <p>Building maintainable, scalable software — from API-driven backends to polished, accessible frontend interfaces.</p>
-                            </div>
+                    <article class="project-card reveal" data-category="robotics">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-5 6-7 9-7s6 2 9 7"/><path d="M6 16h12M8 20h8M12 9V4M9 4h6"/><circle cx="12" cy="13" r="1"/></svg></span><span class="status status-concept">Concept / R&amp;D</span></div>
+                        <p class="project-domain">Robotics / Ocean Technology / Embedded Systems · NSCOT 2026</p>
+                        <h3>Underwater Autonomous Systems</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Autonomous underwater operation requires navigation, communication and actuation constraints to be solved together.</p>
+                            <p><strong>Solution:</strong> Engineering exploration of AUV architecture, acoustic communication, navigation and positioning, INS/GPS integration concepts, thruster and actuator systems, underwater sensing and camera integration. Researched concepts are clearly separated from implemented hardware.</p>
                         </div>
-                    </div>
+                        <ul class="tag-list"><li>AUV Architecture</li><li>Acoustic Communication</li><li>INS / GPS Concepts</li><li>Thrusters</li><li>Underwater Sensing</li><li>Camera Integration</li></ul>
+                        <div class="card-foot"><span>Research exploration · NSCOT 2026</span><span class="card-id">UAV-26</span></div>
+                    </article>
 
-                    <div class="gallery-item flip reveal" style="transition-delay:.5s">
-                        <div class="gallery-card">
-                            <div class="gallery-front">
-                                <div class="skeu"></div>
-                                <div class="g-icon"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
-                                <h3>Cloud &amp; DevOps</h3>
-                                <p>Deploy &amp; scale reliably</p>
-                            </div>
-                            <div class="gallery-back">
-                                <h4>Cloud &amp; DevOps</h4>
-                                <p>Deploying and scaling applications with Docker, AWS, and CI/CD pipelines to ship reliable software continuously.</p>
-                            </div>
+                    <article class="project-card reveal" data-category="research">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 5-5M9 15l3-8 5 5-8 3Z"/><path d="m14 7 3-3 3 3-3 3M5 5h4M5 9h4"/></svg></span><span class="status status-rd">R&amp;D</span></div>
+                        <p class="project-domain">Generative AI / Engineering Automation</p>
+                        <h3>AI-Assisted CAD &amp; DFX Analysis</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Early design reviews depend on manual interpretation of CAD parameters, constraints and manufacturability rules.</p>
+                            <p><strong>Solution:</strong> Ongoing exploration of compact Qwen-based local language models for mathematical design constraint analysis, CAD geometry and parameter reasoning, numerical calculation/validation and engineering workflow automation.</p>
                         </div>
-                    </div>
+                        <ul class="tag-list"><li>Qwen Local LLM</li><li>CAD Reasoning</li><li>DFX Analysis</li><li>Constraint Math</li><li>Numerical Validation</li><li>Workflow Automation</li></ul>
+                        <div class="card-foot"><span>Research concept · ongoing</span><span class="card-id">CAD-01</span></div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="automation">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></span><span class="status status-prototype">Prototype</span></div>
+                        <p class="project-domain">Python / Automation / Data Intelligence</p>
+                        <h3>OSINT Scraper</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Business lead research is slow when public sources must be checked manually and organised by hand.</p>
+                            <p><strong>Solution:</strong> A Python workspace that explores publicly available business information, website checks, lead qualification and organisation using Streamlit and SQLite. Public evidence is labelled; unverified values are not presented as facts.</p>
+                        </div>
+                        <ul class="tag-list"><li>Python</li><li>Streamlit</li><li>SQLite</li><li>Public Data</li><li>Website Checks</li><li>Lead Organisation</li></ul>
+                        <div class="card-foot"><span>Public prototype</span><a href="https://github.com/keerthiherer/osintsraper" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="automation">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 17h7"/></svg></span><span class="status status-prototype">Prototype</span></div>
+                        <p class="project-domain">Full-stack Development / Business Automation</p>
+                        <h3>Melouz OS</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Internal projects, assignments, deadlines and team workflows need one coherent operating surface.</p>
+                            <p><strong>Solution:</strong> A local-first project-management platform concept with workspaces, projects, issues, Kanban, calendar, teams, documents, role-based approvals and an optional AI assistant, built with Next.js and TypeScript.</p>
+                        </div>
+                        <ul class="tag-list"><li>Next.js</li><li>TypeScript</li><li>REST APIs</li><li>Role-based Access</li><li>Local Data Store</li><li>AI Assistant</li></ul>
+                        <div class="card-foot"><span>Live demo available</span><a href="https://github.com/keerthiherer/melouzerp" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://melouzerp.vercel.app" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="hardware">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6M4 19h16"/></svg></span><span class="status status-prototype">Prototype</span></div>
+                        <p class="project-domain">Earlier work / IoT &amp; Embedded Systems</p>
+                        <h3>IoT-Enabled Bio-waste Monitor</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Bio-degradation and methane capture processes need continuous, observable environmental data.</p>
+                            <p><strong>Solution:</strong> An IoT monitoring setup using MQ-6 gas sensing, DHT11 temperature/humidity sensing and ESP32-CAM imaging, with ThingSpeak telemetry and a Django REST backend for analysis.</p>
+                        </div>
+                        <ul class="tag-list"><li>ESP32-CAM</li><li>MQ-6</li><li>DHT11</li><li>ThingSpeak</li><li>Django REST</li></ul>
+                        <div class="card-foot"><span>Earlier engineering project</span><a href="https://github.com/keerthiherer/IoT-ENABLED-BIOWASTE-MONITOR" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="hardware">
+                        <div class="card-top"><span class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V7l7-4 7 4v10"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M8 20v-3M16 20v-3"/></svg></span><span class="status status-prototype">Prototype</span></div>
+                        <p class="project-domain">Earlier work / IoT, GPS &amp; RFID</p>
+                        <h3>Live Bus Tracking &amp; RFID Attendance</h3>
+                        <div class="project-body">
+                            <p><strong>Problem:</strong> Students need timely bus-location updates and faster, more accurate attendance capture.</p>
+                            <p><strong>Solution:</strong> A college transport prototype combining live bus location updates on a website with RFID-token-based student attendance using embedded C/C++ development.</p>
+                        </div>
+                        <ul class="tag-list"><li>GPS</li><li>RFID</li><li>C/C++</li><li>Web Dashboard</li><li>Attendance</li></ul>
+                        <div class="card-foot"><span>Earlier engineering project</span><a href="https://github.com/keerthiherer/live-bus-college-bus-tracking-and-students-attendance-monitoring" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ Achievements ============ -->
-        <section id="achievements" class="achievements">
+        <section class="section" id="hardware" data-scene="hardware" aria-labelledby="hardwareTitle">
+            <span class="section-index" aria-hidden="true">04 / HARDWARE</span>
             <div class="container">
-                <div class="section-label">Recognition</div>
-                <h2 class="section-title">Achievements &amp; Awards</h2>
-                <p class="section-sub">Milestones and honors earned across competitions, research, and innovation.</p>
+                <div class="section-head reveal">
+                    <p class="eyebrow">Hardware &amp; electronics</p>
+                    <h2 id="hardwareTitle">From Schematic to Signal</h2>
+                    <p class="section-sub">Board-level thinking: power, sensing, conditioning, compute, actuation and telemetry treated as one system.</p>
+                </div>
 
-                <div class="achievements-grid">
-                    <div class="achievement-card gold tilt-3d reveal">
-                        <div class="ach-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                        </div>
-                        <h3>SIH 2025 Winner</h3>
-                        <p>Hardware Edition Champion</p>
-                        <div class="achievement-id">Problem Statement: PS ID 25266</div>
-                    </div>
+                <div class="signal-flow reveal">
+                    <span>Requirement</span><i aria-hidden="true"></i><span>Schematic</span><i aria-hidden="true"></i><span>Prototype</span><i aria-hidden="true"></i><span>Measure</span><i aria-hidden="true"></i><span>Iterate</span>
+                </div>
 
-                    <div class="achievement-card tilt-3d reveal" style="transition-delay:.1s">
-                        <div class="ach-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                        </div>
-                        <h3>Innovation Excellence</h3>
-                        <p>Recognition for innovative technology solutions</p>
-                        <div class="achievement-id">2024-2025</div>
-                    </div>
+                <div class="module-grid">
+                    <article class="module-card reveal">
+                        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8zM8 1v2M16 1v2M8 21v2M16 21v2M1 8h2M1 16h2M21 8h2M21 16h2"/></svg></div>
+                        <h3>Circuit &amp; PCB Design</h3>
+                        <p>Schematic capture, component selection, power and signal integrity considerations, and layout-oriented prototyping with KiCad and related tools.</p>
+                        <span class="module-code">PCB / 01</span>
+                    </article>
+                    <article class="module-card reveal">
+                        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>
+                        <h3>Sensing &amp; Signal Chain</h3>
+                        <p>Sensor integration, conditioning, ADC considerations and practical signal processing for gas, environmental, audio, vision and positioning inputs.</p>
+                        <span class="module-code">SIG / 02</span>
+                    </article>
+                    <article class="module-card reveal">
+                        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18V9M10 18V5M14 18v-7M18 18V7"/></svg></div>
+                        <h3>Hardware Debugging</h3>
+                        <p>Bring-up, measurement-driven fault isolation, firmware/hardware boundary checks and iterative validation against real operating conditions.</p>
+                        <span class="module-code">DBG / 03</span>
+                    </article>
+                    <article class="module-card reveal">
+                        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 19h14M7 22h10"/></svg></div>
+                        <h3>Embedded Platforms</h3>
+                        <p>Microcontroller programming across ESP32, ESP8266, Arduino and STM32, with Raspberry Pi used for higher-level system integration.</p>
+                        <span class="module-code">MCU / 04</span>
+                    </article>
+                </div>
 
-                    <div class="achievement-card tilt-3d reveal" style="transition-delay:.2s">
-                        <div class="ach-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
-                        </div>
-                        <h3>Outstanding Performance</h3>
-                        <p>Excellence in project development and execution</p>
-                        <div class="achievement-id">Academic Year 2024-25</div>
-                    </div>
-
-                    <div class="achievement-card tilt-3d reveal" style="transition-delay:.3s">
-                        <div class="ach-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                        </div>
-                        <h3>Research Publication</h3>
-                        <p>Published research in IoT and embedded systems</p>
-                        <div class="achievement-id">IEEE Technical Papers</div>
-                    </div>
-
-                    <div class="achievement-card tilt-3d reveal" style="transition-delay:.4s">
-                        <div class="ach-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
-                        </div>
-                        <h3>Patent Applicant</h3>
-                        <p>Filed patent for innovative IoT solution</p>
-                        <div class="achievement-id">Patent Pending</div>
-                    </div>
-
-                    <div class="achievement-card tilt-3d reveal" style="transition-delay:.5s">
-                        <div class="ach-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14l4-6 6-4 8 3v7l-8 4-6-3-4 2v-7z"/><circle cx="14" cy="10" r="2"/></svg>
-                        </div>
-                        <h3>Hackathon Winner</h3>
-                        <p>Multiple hackathon victories and top placements</p>
-                        <div class="achievement-id">2023-2025</div>
-                    </div>
+                <div class="scope-panel reveal" aria-hidden="true">
+                    <div class="scope-panel-head"><span>OSCILLOSCOPE // SIGNAL MONITOR</span><span>500 mV/div · 2 ms/div</span></div>
+                    <svg viewBox="0 0 1000 150" preserveAspectRatio="none">
+                        <path class="scope-grid-line" d="M0 37.5H1000M0 75H1000M0 112.5H1000M125 0V150M250 0V150M375 0V150M500 0V150M625 0V150M750 0V150M875 0V150"/>
+                        <path class="scope-wave" d="M0 75H80L98 42L116 108L134 75H240L258 58L276 92L294 75H430L448 30L466 120L484 75H610L628 50L646 100L664 75H800L818 38L836 112L854 75H1000"/>
+                    </svg>
+                    <div class="scope-panel-foot"><span>CH1 · SENSOR</span><span>CH2 · PWM</span><span>TRIGGER · AUTO</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- ============ Updates ============ -->
-        <section id="updates" class="updates">
+        <section class="section" id="ai-systems" data-scene="ai" aria-labelledby="aiTitle">
+            <span class="section-index" aria-hidden="true">05 / AI + EMBEDDED</span>
             <div class="container">
-                <div class="section-label">Updates</div>
-                <h2 class="section-title">Latest Updates</h2>
-                <p class="section-sub">Stay up to date with my recent work, achievements, and insights from both LinkedIn and Instagram.</p>
-
-                <div class="updates-grid">
-                    <div class="updates-col">
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                            Instagram
-                        </h3>
-                        <div class="instagram-embed-wrapper">
-                            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DS7hOeXkaHE/" data-instgrm-version="14"></blockquote>
-                        </div>
-                        <div class="instagram-embed-wrapper">
-                            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DSfdg-dkccE/" data-instgrm-version="14"></blockquote>
-                        </div>
-                        <div class="instagram-embed-wrapper">
-                            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPtpxiED-nr/" data-instgrm-version="14"></blockquote>
-                        </div>
-                    </div>
-
-                    <div class="updates-col">
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-8 8 8 8 0 0 0 8-8z"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="14" y1="3" x2="14" y2="10" x2="10" y2="10" y1="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                            Featured Activity
-                        </h3>
-                        <div class="post-card reveal">
-                            <h4>Winning SIH 2025 Hardware Edition</h4>
-                            <div class="meta"><span>Smart India Hackathon</span><span>2025</span></div>
-                            <p class="post-content">Led my team to victory with an embedded hardware solution — designing, prototyping, and presenting an impactful product under a tight national hackathon timeline.</p>
-                        </div>
-                        <div class="post-card reveal" style="transition-delay:.1s">
-                            <h4>Patent Filings in IoT</h4>
-                            <div class="meta"><span>Innovation</span><span>2024</span></div>
-                            <p class="post-content">Filed a patent application for a novel Internet of Things solution, advancing the state of smart monitoring and bringing research closer to real-world deployment.</p>
-                        </div>
-                        <div class="post-card reveal" style="transition-delay:.2s">
-                            <h4>Expanding the Full-Stack Toolkit</h4>
-                            <div class="meta"><span>Learning</span><span>2026</span></div>
-                            <p class="post-content">Deepening skills across backend frameworks, cloud infrastructure, and AI integration to build increasingly intelligent, end-to-end products.</p>
-                        </div>
-                    </div>
+                <div class="section-head reveal">
+                    <p class="eyebrow">AI and embedded systems</p>
+                    <h2 id="aiTitle">Intelligence Under Constraints</h2>
+                    <p class="section-sub">Model work that respects memory, latency, power and sensor realities on the target device.</p>
+                </div>
+                <div class="ai-grid">
+                    <article class="ai-panel reveal">
+                        <div class="ai-panel-head"><span class="ai-mark" aria-hidden="true">AI</span><div><h3>Edge AI &amp; TinyML</h3><p>Hardware-aware model development and deployment planning.</p></div></div>
+                        <ol class="pipeline">
+                            <li><span>01</span>Define device constraints</li>
+                            <li><span>02</span>Prepare and annotate data</li>
+                            <li><span>03</span>Train and evaluate</li>
+                            <li><span>04</span>Optimise for the edge</li>
+                            <li><span>05</span>Plan deployment</li>
+                        </ol>
+                        <ul class="tag-list"><li>YOLO</li><li>SSD</li><li>Faster R-CNN</li><li>OpenCV</li><li>TensorFlow</li><li>PyTorch</li><li>ONNX</li></ul>
+                    </article>
+                    <article class="ai-panel reveal">
+                        <div class="ai-panel-head"><span class="ai-mark" aria-hidden="true">ES</span><div><h3>Embedded &amp; IoT Systems</h3><p>Real-time sensing, control, communication and telemetry.</p></div></div>
+                        <ol class="pipeline">
+                            <li><span>01</span>Select MCU and interfaces</li>
+                            <li><span>02</span>Integrate sensors and actuators</li>
+                            <li><span>03</span>Implement control logic</li>
+                            <li><span>04</span>Add connectivity</li>
+                            <li><span>05</span>Validate in-field behaviour</li>
+                        </ol>
+                        <ul class="tag-list"><li>ESP32</li><li>STM32</li><li>LoRa</li><li>GPS</li><li>RFID</li><li>REST APIs</li><li>IoT Telemetry</li></ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ Contact ============ -->
-        <section id="contact" class="contact">
+        <section class="section melouz-section" id="melouz" data-scene="melouz" aria-labelledby="melouzTitle">
+            <span class="section-index" aria-hidden="true">06 / STARTUP</span>
             <div class="container">
-                <div class="section-label">Contact</div>
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-sub">I'm always interested in hearing about new projects, opportunities, and collaborations.</p>
+                <div class="melouz-shell reveal">
+                    <div class="melouz-intro">
+                        <p class="eyebrow">Startup &amp; entrepreneurship</p>
+                        <h2 id="melouzTitle">Melouz</h2>
+                        <p class="founder-line">Founder &amp; CEO</p>
+                        <p>Melouz is my product-and-research vehicle for intelligent hardware. The current focus is a smart wired audio headset that treats audio quality, embedded processing and environmental awareness as one engineering system.</p>
+                        <div class="melouz-actions">
+                            <a class="btn btn-primary" href="#projects">Explore the project</a>
+                            <a class="btn btn-outline" href="https://github.com/keerthiherer/melouzerp" target="_blank" rel="noopener noreferrer">Melouz OS repo ↗</a>
+                        </div>
+                    </div>
+                    <div class="melouz-audio" aria-hidden="true">
+                        <div class="audio-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="audio-meta"><span>HYBRID PIEZO-DYNAMIC</span><span>HARDWARE EQ</span><span>DAC</span><span>ON-DEVICE AI RESEARCH</span></div>
+                    </div>
+                </div>
 
-                <div class="contact-content">
-                    <p class="contact-intro">Whether you have a project in mind, a question, or just want to say hello — my inbox is always open. I'll get back to you as soon as I can.</p>
+                <div class="melouz-features">
+                    <article class="feature-card reveal"><span>01</span><h3>Hybrid driver architecture</h3><p>Piezo and dynamic driver exploration for a wider, more controlled listening experience.</p></article>
+                    <article class="feature-card reveal"><span>02</span><h3>Physical hardware EQ</h3><p>Tactile control paths that let the listener shape response before digital processing.</p></article>
+                    <article class="feature-card reveal"><span>03</span><h3>DAC &amp; audio electronics</h3><p>Conversion, amplification and analogue signal-chain design as part of the headset platform.</p></article>
+                    <article class="feature-card reveal"><span>04</span><h3>Embedded awareness</h3><p>Environmental sensing, alert detection and hotword research for on-device intelligence.</p></article>
+                </div>
+                <p class="disclosure">Hardware R&amp;D and product development. No mass-production, commercial-launch or performance figures are claimed.</p>
+            </div>
+        </section>
 
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/keerthibalan-g-646772263/" class="social-link" title="LinkedIn" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <section class="section" id="achievements" data-scene="achievements" aria-labelledby="achievementsTitle">
+            <span class="section-index" aria-hidden="true">07 / ACHIEVEMENTS</span>
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Recognition &amp; milestones</p>
+                    <h2 id="achievementsTitle">Achievements</h2>
+                    <p class="section-sub">Verified highlights, stated without invented dates, identifiers or award details.</p>
+                </div>
+                <div class="achievement-grid">
+                    <article class="achievement-card reveal is-highlight"><span class="achievement-icon" aria-hidden="true">◆</span><h3>Smart India Hackathon 2025</h3><p>Hardware Edition Winner.</p><span class="achievement-tag">Recognition</span></article>
+                    <article class="achievement-card reveal"><span class="achievement-icon" aria-hidden="true">⌘</span><h3>Founder &amp; CEO, Melouz</h3><p>Leading hardware R&amp;D and product development.</p><span class="achievement-tag">Entrepreneurship</span></article>
+                    <article class="achievement-card reveal"><span class="achievement-icon" aria-hidden="true">↗</span><h3>iTNT Pathfinder</h3><p>Selected for the Incubation Programme, Cohort 7.</p><span class="achievement-tag">Incubation</span></article>
+                    <article class="achievement-card reveal"><span class="achievement-icon" aria-hidden="true">▤</span><h3>IEEE Research Publication</h3><p>Research publication work. Title and date available on request.</p><span class="achievement-tag">Research</span></article>
+                    <article class="achievement-card reveal"><span class="achievement-icon" aria-hidden="true">◇</span><h3>Patent Applicant</h3><p>Patent application work. No identifier is published here.</p><span class="achievement-tag">Innovation</span></article>
+                    <article class="achievement-card reveal"><span class="achievement-icon" aria-hidden="true">◎</span><h3>Competitions &amp; programmes</h3><p>Participation in relevant engineering competitions and research programmes.</p><span class="achievement-tag">Participation</span></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="research" data-scene="research" aria-labelledby="researchTitle">
+            <span class="section-index" aria-hidden="true">08 / RESEARCH</span>
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Research &amp; publications</p>
+                    <h2 id="researchTitle">Questions I'm Working On</h2>
+                    <p class="section-sub">Research threads are described at concept level. Publication titles, dates and patent identifiers are intentionally omitted until you provide them.</p>
+                </div>
+                <div class="research-list">
+                    <article class="research-row reveal"><span class="research-code">R/01</span><div><h3>IEEE publication work</h3><p>Research and publication activity in engineering topics. Full citation available on request.</p></div><span class="status status-rd">Published</span></article>
+                    <article class="research-row reveal"><span class="research-code">R/02</span><div><h3>Patent application</h3><p>Innovation work with patent-applicant status. No application number or claim details are shown.</p></div><span class="status status-ongoing">Applicant</span></article>
+                    <article class="research-row reveal"><span class="research-code">R/03</span><div><h3>AI-assisted CAD &amp; DFX</h3><p>Local Qwen models, constraint reasoning, numerical validation and engineering workflow automation.</p></div><span class="status status-ongoing">Ongoing</span></article>
+                    <article class="research-row reveal"><span class="research-code">R/04</span><div><h3>On-device audio intelligence</h3><p>Hotword detection, environmental awareness and alert detection for smart wired audio hardware.</p></div><span class="status status-rd">R&amp;D</span></article>
+                    <article class="research-row reveal"><span class="research-code">R/05</span><div><h3>Underwater autonomy</h3><p>AUV architecture, acoustic links, navigation concepts and sensing explored for NSCOT 2026.</p></div><span class="status status-concept">Concept</span></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="journey" data-scene="journey" aria-labelledby="journeyTitle">
+            <span class="section-index" aria-hidden="true">09 / JOURNEY</span>
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Engineering journey</p>
+                    <h2 id="journeyTitle">Timeline</h2>
+                    <p class="section-sub">Ordered chronologically where dates are verified; undated milestones appear as ongoing or unnumbered entries.</p>
+                </div>
+                <ol class="timeline">
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">2025</span><div class="timeline-body"><h3>Smart India Hackathon 2025 — Hardware Edition Winner</h3><p>National hackathon recognition for hardware-focused engineering work.</p><span class="timeline-kind">Recognition</span></div></li>
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">2026</span><div class="timeline-body"><h3>BreathGuard — SIH 2026, PS-26230</h3><p>Multimodal intoxication screening prototype and competition development.</p><span class="timeline-kind">Competition</span></div></li>
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">2026</span><div class="timeline-body"><h3>Underwater Autonomous Systems — NSCOT 2026</h3><p>Research exploration across AUV architecture, acoustic communication, navigation and sensing.</p><span class="timeline-kind">Research</span></div></li>
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Ongoing</span><div class="timeline-body"><h3>Founder &amp; CEO, Melouz</h3><p>Building smart audio technology, embedded intelligence and internal product systems.</p><span class="timeline-kind">Entrepreneurship</span></div></li>
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Cohort 7</span><div class="timeline-body"><h3>iTNT Pathfinder Incubation Programme</h3><p>Selected for the incubation programme. Year not published here.</p><span class="timeline-kind">Incubation</span></div></li>
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Published</span><div class="timeline-body"><h3>IEEE research publication</h3><p>Publication work; citation details available on request.</p><span class="timeline-kind">Research</span></div></li>
+                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Applicant</span><div class="timeline-body"><h3>Patent applicant</h3><p>Patent application work; identifier intentionally not published.</p><span class="timeline-kind">Innovation</span></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="contact" data-scene="contact" aria-labelledby="contactTitle">
+            <span class="section-index" aria-hidden="true">10 / CONTACT</span>
+            <div class="container contact-wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Comms link</p>
+                    <h2 id="contactTitle">Let's Build Something Real</h2>
+                    <p class="section-sub">Open to conversations around embedded systems, Edge AI, hardware R&amp;D and product engineering.</p>
+                </div>
+                <div class="contact-card reveal">
+                    <div class="contact-channels">
+                        <a class="channel" href="mailto:keerthibalan401@gmail.com">
+                            <span class="channel-icon" aria-hidden="true">@</span>
+                            <span><small>Email</small><strong>keerthibalan401@gmail.com</strong></span>
+                            <span aria-hidden="true">↗</span>
                         </a>
-                        <a href="https://github.com/keerthiherer" class="social-link" title="GitHub" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        <a class="channel" href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener noreferrer">
+                            <span class="channel-icon" aria-hidden="true">in</span>
+                            <span><small>LinkedIn</small><strong>keerthibalan-g-646772263</strong></span>
+                            <span aria-hidden="true">↗</span>
                         </a>
-                        <a href="https://www.instagram.com/keerthibalan.g/" class="social-link" title="Instagram" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        <a class="channel" href="https://github.com/keerthiherer" target="_blank" rel="noopener noreferrer">
+                            <span class="channel-icon" aria-hidden="true">&lt;/&gt;</span>
+                            <span><small>GitHub</small><strong>keerthiherer</strong></span>
+                            <span aria-hidden="true">↗</span>
                         </a>
-                        <a href="mailto:keerthibalan401@gmail.com" class="social-link" title="Email">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <a class="channel" href="https://www.instagram.com/keerthibalan.g/" target="_blank" rel="noopener noreferrer">
+                            <span class="channel-icon" aria-hidden="true">◎</span>
+                            <span><small>Instagram</small><strong>@keerthibalan.g</strong></span>
+                            <span aria-hidden="true">↗</span>
                         </a>
                     </div>
-
-                    <div class="contact-actions">
+                    <div class="contact-side">
+                        <div class="contact-scan" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                        <p>Signal path open. Send a note with your project context, target hardware or research question.</p>
                         <a class="btn btn-primary" href="mailto:keerthibalan401@gmail.com">Send an Email</a>
-                        <a class="btn btn-secondary" href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener">Let's Connect</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ============ Footer ============ -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 <span class="brand">Keerthibalan G</span>. All rights reserved. Built with care.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Keerthibalan G. Electronics &amp; Communication Engineer.</p>
+            <div><a href="#top">Back to top ↑</a><a href="https://github.com/keerthiherer" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            'use strict';
-
-            /* ---------- Theme ---------- */
-            const themeToggle = document.getElementById('themeToggle');
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            if (savedTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                themeToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-            }
-            themeToggle.addEventListener('click', () => {
-                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-                if (isDark) {
-                    document.documentElement.removeAttribute('data-theme');
-                    localStorage.setItem('theme', 'light');
-                    themeToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                    themeToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-                }
-            });
-
-            /* ---------- Mobile menu ---------- */
-            const hamburger = document.getElementById('hamburger');
-            const navLinks = document.getElementById('navLinks');
-            hamburger.addEventListener('click', () => {
-                const open = navLinks.classList.toggle('open');
-                hamburger.classList.toggle('open', open);
-            });
-            navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-                hamburger.classList.remove('open');
-            }));
-
-            /* ---------- Scroll progress ---------- */
-            const progress = document.getElementById('scrollProgress');
-            window.addEventListener('scroll', () => {
-                const h = document.documentElement;
-                const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-                progress.style.width = scrolled + '%';
-            });
-
-            /* ---------- Header shadow + active nav ---------- */
-            const header = document.getElementById('siteHeader');
-            const sections = document.querySelectorAll('section[id]');
-            const navAnchors = document.querySelectorAll('.nav-links a');
-            window.addEventListener('scroll', () => {
-                header.classList.toggle('scrolled', window.scrollY > 20);
-                let current = 'hero';
-                sections.forEach(sec => {
-                    const top = sec.offsetTop - 120;
-                    if (window.scrollY >= top) current = sec.id;
-                });
-                navAnchors.forEach(a => {
-                    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-                });
-            });
-
-            /* ---------- Typed effect ---------- */
-            const phrases = [
-                'Embedded Systems Engineer',
-                'IoT & Hardware Developer',
-                'Electronics & Communication Engineer',
-                'AI & Machine Learning Enthusiast',
-                'Full-Stack Developer'
-            ];
-            const typedEl = document.getElementById('typed');
-            let pIdx = 0, cIdx = 0, deleting = false;
-            function typeLoop() {
-                const word = phrases[pIdx];
-                if (!deleting) {
-                    typedEl.textContent = word.slice(0, ++cIdx);
-                    if (cIdx === word.length) { deleting = true; setTimeout(typeLoop, 1600); return; }
-                    setTimeout(typeLoop, 55);
-                } else {
-                    typedEl.textContent = word.slice(0, --cIdx);
-                    if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
-                    setTimeout(typeLoop, 35);
-                }
-            }
-            typedEl.textContent = phrases[0];
-            setTimeout(() => { cIdx = phrases[0].length; deleting = true; typeLoop(); }, 1800);
-
-            /* ---------- Hero tilt ---------- */
-            const tiltFrame = document.getElementById('tiltFrame');
-            const tiltWrap = tiltFrame ? tiltFrame.closest('.hero-image') : null;
-            if (tiltWrap) {
-                tiltWrap.addEventListener('mousemove', (e) => {
-                    const rect = tiltWrap.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width - 0.5;
-                    const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    tiltFrame.style.transform = 'rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 10) + 'deg)';
-                });
-                tiltWrap.addEventListener('mouseleave', () => {
-                    tiltFrame.style.transform = 'rotateY(0) rotateX(0)';
-                });
-            }
-
-            /* ---------- Card 3D tilt ---------- */
-            document.querySelectorAll('.tilt-3d').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const r = card.getBoundingClientRect();
-                    const x = (e.clientX - r.left) / r.width - 0.5;
-                    const y = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = 'translateY(-8px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
-                    card.style.boxShadow = 'var(--shadow-lg)';
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = '';
-                    card.style.boxShadow = '';
-                });
-            });
-
-            /* ---------- Reveal on scroll ---------- */
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('in-view');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-            /* Animate skill bars when visible */
-            const barObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const fill = entry.target.querySelector('.fill');
-                        if (fill && fill.getAttribute('data-width')) {
-                            fill.style.width = fill.getAttribute('data-width') + '%';
-                        }
-                        barObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.4 });
-            document.querySelectorAll('.skill-row').forEach(el => barObserver.observe(el));
-
-            /* ---------- Counters ---------- */
-            const counterObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target;
-                        const target = +el.getAttribute('data-count');
-                        let cur = 0;
-                        const step = target / 60;
-                        const timer = setInterval(() => {
-                            cur += step;
-                            if (cur >= target) { el.textContent = target + '+'; clearInterval(timer); }
-                            else el.textContent = Math.floor(cur) + '+';
-                        }, 16);
-                        counterObserver.unobserve(el);
-                    }
-                });
-            }, { threshold: 0.5 });
-            document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
-
-            /* ---------- About tabs ---------- */
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-                    btn.classList.add('active');
-                    const target = document.getElementById('tab-' + btn.dataset.tab);
-                    if (target) target.classList.add('active');
-                });
-            });
-
-            /* ---------- Gallery: tilt for normal cards, flip for flip cards ---------- */
-            document.querySelectorAll('.gallery-item').forEach(item => {
-                const card = item.querySelector('.gallery-card');
-                if (!card) return;
-
-                const isFlip = item.classList.contains('flip');
-
-                if (isFlip) {
-                    // Flip cards: toggle on click/tap too (mobile friendly)
-                    item.addEventListener('click', () => {
-                        item.classList.toggle('is-flipped');
-                    });
-                    item.addEventListener('mouseenter', () => {
-                        item.classList.add('is-flipped');
-                    });
-                    item.addEventListener('mouseleave', () => {
-                        item.classList.remove('is-flipped');
-                    });
-                } else {
-                    // Normal cards: subtle 3D tilt following the pointer
-                    item.addEventListener('mousemove', (e) => {
-                        const r = item.getBoundingClientRect();
-                        const cx = (e.clientX - r.left) / r.width - 0.5;
-                        const cy = (e.clientY - r.top) / r.height - 0.5;
-                        card.style.transform = 'rotateY(' + (cx * 10) + 'deg) rotateX(' + (-cy * 8) + 'deg)';
-                        card.style.boxShadow = 'var(--shadow-lg)';
-                    });
-                    item.addEventListener('mouseleave', () => {
-                        card.style.transform = '';
-                        card.style.boxShadow = '';
-                    });
-                }
-            });
-
-            /* ---------- Cursor glow (desktop) ---------- */
-            const glow = document.getElementById('cursorGlow');
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-                document.addEventListener('mousemove', (e) => {
-                    glow.style.left = e.clientX + 'px';
-                    glow.style.top = e.clientY + 'px';
-                });
-            } else {
-                glow.remove();
-            }
-
-            /* ---------- Smooth scroll for data-scroll links ---------- */
-            document.querySelectorAll('a[data-scroll]').forEach(a => {
-                a.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const target = document.querySelector(a.getAttribute('href'));
-                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                });
-            });
-
-        })();
-    </script>
-
-    <!-- ============ 3D Robotic Hand Forging Scene (Three.js) ============ -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script>
-        (function () {
-            'use strict';
-
-            const canvas = document.getElementById('forgeCanvas');
-            const vignette = document.getElementById('forge-vignette');
-            if (!canvas || typeof THREE === 'undefined') return;
-
-            // Scene, camera, renderer
-            const scene = new THREE.Scene();
-            scene.fog = new THREE.Fog(0x0a0806, 30, 80);
-
-            const renderer = new THREE.WebGLRenderer({
-                canvas: canvas,
-                alpha: false,
-                antialias: true
-            });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.15;
-            renderer.physicallyCorrectLights = true;
-
-            const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 120);
-            camera.position.set(0, 4, 15);
-
-            // Lights
-            scene.add(new THREE.AmbientLight(0x3a2e22, 0.5));
-
-            const keyLight = new THREE.DirectionalLight(0xfff3e0, 1.4);
-            keyLight.position.set(-6, 12, 8);
-            keyLight.castShadow = true;
-            keyLight.shadow.mapSize.width = 2048;
-            keyLight.shadow.mapSize.height = 2048;
-            keyLight.shadow.camera.near = 1;
-            keyLight.shadow.camera.far = 40;
-            scene.add(keyLight);
-
-            // Cool blue rim / back light for depth (makes the arm pop & realistic)
-            const rimLight = new THREE.DirectionalLight(0x59b8ff, 1.3);
-            rimLight.position.set(7, 5, -10);
-            scene.add(rimLight);
-
-            // warm fill from the embers
-            const warmFill = new THREE.DirectionalLight(0xff7a3a, 0.8);
-            warmFill.position.set(2, 3, 6);
-            scene.add(warmFill);
-
-            // Orange forge glow (point light) — animates as metal heats/throbs
-            const forgeLight = new THREE.PointLight(0xff6b1a, 6, 30, 2);
-            forgeLight.position.set(0, 3, 0.4);
-            scene.add(forgeLight);
-
-            const emberLight = new THREE.PointLight(0xff4000, 2.2, 18, 2);
-            emberLight.position.set(0, 0.6, 0.4);
-            scene.add(emberLight);
-
-            // ===== Global scene group (scaled up = bigger forging stage) =====
-            const world = new THREE.Group();
-            world.scale.set(1.9, 1.9, 1.9);
-            scene.add(world);
-
-            // ===== Ground =====
-            const ground = new THREE.Mesh(
-                new THREE.CircleGeometry(20, 60),
-                new THREE.MeshStandardMaterial({ color: 0x1a1512, roughness: 0.92, metalness: 0.15 })
-            );
-            ground.rotation.x = -Math.PI / 2;
-            ground.position.y = 0;
-            ground.receiveShadow = true;
-            world.add(ground);
-
-            // grating plates on the floor
-            const plate = new THREE.Mesh(
-                new THREE.CircleGeometry(7, 40),
-                new THREE.MeshStandardMaterial({ color: 0x241c17, roughness: 0.8, metalness: 0.5 })
-            );
-            plate.rotation.x = -Math.PI / 2;
-            plate.position.y = 0.02;
-            plate.receiveShadow = true;
-            world.add(plate);
-
-            // ===== Anvil / forge table =====
-            const anvilMat = new THREE.MeshStandardMaterial({ color: 0x2c2620, roughness: 0.55, metalness: 0.7 });
-
-            const anvilBase = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.85, 0.6, 24), anvilMat);
-            anvilBase.position.set(0, 0.3, 0);
-            anvilBase.receiveShadow = true;
-            anvilBase.castShadow = true;
-            world.add(anvilBase);
-
-            // anvil horn block
-            const anvilBody = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.28, 0.75), anvilMat);
-            anvilBody.position.set(0, 0.75, 0.55);
-            anvilBody.receiveShadow = true;
-            anvilBody.castShadow = true;
-            world.add(anvilBody);
-
-            const anvilFace = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.18, 0.6), anvilMat);
-            anvilFace.position.set(-0.55, 0.98, 0.55);
-            anvilFace.receiveShadow = true;
-            world.add(anvilFace);
-
-            // ===== Forge furnace behind (glowing brick box + chimney) =====
-            const furnaceBody = new THREE.Mesh(
-                new THREE.BoxGeometry(3.2, 2.4, 1.6),
-                new THREE.MeshStandardMaterial({ color: 0x43301f, roughness: 0.92, metalness: 0.05 })
-            );
-            furnaceBody.position.set(0, 1.2, -2.2);
-            furnaceBody.castShadow = true;
-            world.add(furnaceBody);
-
-            // top of furnace
-            const furnaceTop = new THREE.Mesh(
-                new THREE.BoxGeometry(3.2, 0.2, 1.6),
-                new THREE.MeshStandardMaterial({ color: 0x2a1e15, roughness: 0.9, metalness: 0.1 })
-            );
-            furnaceTop.position.set(0, 2.5, -2.2);
-            world.add(furnaceTop);
-
-            // glowing furnace mouth (transparent additive)
-            const furnaceGlow = new THREE.Mesh(
-                new THREE.PlaneGeometry(2.4, 1.5),
-                new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.85 })
-            );
-            furnaceGlow.position.set(0, 1.3, -1.35);
-            furnaceGlow.rotation.y = Math.PI;
-            world.add(furnaceGlow);
-
-            // ===== The iron blade on the anvil =====
-            const bladeMat = new THREE.MeshStandardMaterial({
-                color: 0x8a2c08,
-                roughness: 0.3,
-                metalness: 0.85,
-                emissive: 0x7a1800,
-                emissiveIntensity: 0.9
-            });
-            const blade = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 0.55), bladeMat);
-            blade.position.set(0, 0.62, 0.6);
-            blade.rotation.y = Math.PI / 6;
-            blade.castShadow = true;
-            world.add(blade);
-
-            // ===== Robotic arm (built from detailed primitives) =====
-            const arm = new THREE.Group();
-            arm.position.set(3.4, 0, -1.6);
-            arm.rotation.y = -0.6;
-            world.add(arm);
-
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x3a4148, roughness: 0.35, metalness: 0.9 });
-            const trimMat = new THREE.MeshStandardMaterial({ color: 0x1c3a5e, roughness: 0.35, metalness: 0.65 });
-            const gripMat = new THREE.MeshStandardMaterial({ color: 0x49417a, roughness: 0.5, metalness: 0.75 });
-            const pipeMat = new THREE.MeshStandardMaterial({ color: 0x2f353b, roughness: 0.6, metalness: 0.6 });
-
-            // pedestal base
-            const pedPlate = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.35, 32), darkMat);
-            pedPlate.position.y = 0.2;
-            pedPlate.receiveShadow = true;
-            pedPlate.castShadow = true;
-            arm.add(pedPlate);
-
-            const base = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.8, 0.8, 32), darkMat);
-            base.position.y = 0.75;
-            base.castShadow = true;
-            arm.add(base);
-
-            // waist turret
-            const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.6, 0.7, 32), trimMat);
-            waist.position.y = 1.4;
-            waist.castShadow = true;
-            arm.add(waist);
-
-            // shoulder housing (two side plates)
-            [-0.42, 0.42].forEach(function (s) {
-                const plateSeg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.55, 0.9), darkMat);
-                plateSeg.position.set(s, 1.85, 0);
-                arm.add(plateSeg);
-            });
-
-            // shoulder joint ball
-            const shoulderBall = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), trimMat);
-            shoulderBall.position.y = 1.95;
-            arm.add(shoulderBall);
-
-            // upper arm (rotates at shoulder)
-            const upperArm = new THREE.Group();
-            upperArm.position.set(0, 1.95, 0);
-            arm.add(upperArm);
-
-            // upper cylinder arm segment (rounded for realism)
-            const upperSeg = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 1.7, 24), darkMat);
-            upperSeg.position.y = 0.9;
-            upperSeg.castShadow = true;
-            upperArm.add(upperSeg);
-
-            // hydraulic rod on upper arm
-            const hydRod = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 12), pipeMat);
-            hydRod.position.set(0.18, 0.9, 0);
-            hydRod.rotation.z = 0.35;
-            upperArm.add(hydRod);
-
-            // elbow joint
-            const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), trimMat);
-            elbow.position.y = 1.85;
-            upperArm.add(elbow);
-
-            // forearm (rotates at elbow)
-            const forearm = new THREE.Group();
-            forearm.position.y = 1.85;
-            upperArm.add(forearm);
-
-            const foreSeg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 1.4, 24), darkMat);
-            foreSeg.position.y = 0.7;
-            foreSeg.castShadow = true;
-            forearm.add(foreSeg);
-
-            // wrist
-            const wrist = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.34, 0.4), trimMat);
-            wrist.position.y = 1.5;
-            forearm.add(wrist);
-
-            // hand clamp (pincer) that holds & strikes
-            const hand = new THREE.Group();
-            hand.position.y = 1.7;
-            forearm.add(hand);
-
-            const palm = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.24, 0.34), gripMat);
-            hand.add(palm);
-
-            // pincer fingers (curved-ish using cylinders)
-            [-1, 1].forEach(function (side) {
-                const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.6, 12), darkMat);
-                finger.position.set(side * 0.18, -0.28, 0);
-                finger.rotation.z = side * 0.12;
-                hand.add(finger);
-
-                const claw = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.2), darkMat);
-                claw.position.set(side * 0.2, -0.62, 0);
-                hand.add(claw);
-            });
-
-            // striking hammer head held by the hand
-            const hammer = new THREE.Mesh(
-                new THREE.BoxGeometry(0.55, 0.7, 0.38),
-                new THREE.MeshStandardMaterial({ color: 0x4a5560, roughness: 0.4, metalness: 0.9 })
-            );
-            hammer.position.set(0, -0.75, 0.05);
-            hammer.castShadow = true;
-            hand.add(hammer);
-
-            // ===== Spark particles =====
-            const sparkCount = 260;
-            const sparkGeo = new THREE.BufferGeometry();
-            const positions = new Float32Array(sparkCount * 3);
-            const velocities = [];
-            const life = new Float32Array(sparkCount);
-            for (let i = 0; i < sparkCount; i++) {
-                positions[i * 3] = 0;
-                positions[i * 3 + 1] = 0;
-                positions[i * 3 + 2] = 0;
-                velocities.push({ x: 0, y: 0, z: 0 });
-                life[i] = 0;
-            }
-            sparkGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            sparkGeo.setAttribute('life', new THREE.BufferAttribute(life, 1));
-            const sparkMat = new THREE.PointsMaterial({
-                color: 0xffb84d,
-                size: 0.1,
-                transparent: true,
-                opacity: 1,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-            const sparks = new THREE.Points(sparkGeo, sparkMat);
-            world.add(sparks);
-
-            // ===== Ember / fire particles near furnace =====
-            const emberCount = 120;
-            const emberGeo = new THREE.BufferGeometry();
-            const emberPos = new Float32Array(emberCount * 3);
-            const emberVel = [];
-            for (let i = 0; i < emberCount; i++) {
-                emberPos[i * 3] = (Math.random() - 0.5) * 2;
-                emberPos[i * 3 + 1] = Math.random() * 2.2;
-                emberPos[i * 3 + 2] = -1.6;
-                emberVel.push({ x: 0, y: 0.4 + Math.random() * 0.5, z: 0 });
-            }
-            emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
-            const emberMat = new THREE.PointsMaterial({
-                color: 0xff8c3a,
-                size: 0.08,
-                transparent: true,
-                opacity: 0.9,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-            const embers = new THREE.Points(emberGeo, emberMat);
-            world.add(embers);
-
-            // ===== Animation state =====
-            function emitSparks(position) {
-                for (let i = 0; i < sparkCount; i++) {
-                    const p = positions;
-                    p[i * 3] = position.x + (Math.random() - 0.5) * 0.3;
-                    p[i * 3 + 1] = position.y + 0.05;
-                    p[i * 3 + 2] = position.z + (Math.random() - 0.5) * 0.3;
-                    const speed = 2.2 + Math.random() * 3.5;
-                    const a = Math.random() * Math.PI * 2;
-                    const up = 1 + Math.random() * 2.4;
-                    velocities[i].x = Math.cos(a) * speed * 0.6;
-                    velocities[i].y = up;
-                    velocities[i].z = Math.sin(a) * speed * 0.6;
-                    life[i] = 1;
-                }
-            }
-
-            // ===== Render loop (keeps forging) =====
-            const clock = new THREE.Clock();
-            const sceneDuration = 6.5; // seconds per strike cycle
-
-            function animate() {
-                requestAnimationFrame(animate);
-                const t = clock.getElapsedTime();
-                const cycle = (t % sceneDuration) / sceneDuration; // 0..1
-
-                // ----- Forging motion -----
-                // Raise hand into position, then strike down (ease)
-                let lowerArmAngle, upperArmAngle, handDrop, striking;
-                if (cycle < 0.15) {
-                    // lifting into position
-                    lowerArmAngle = 0.9;
-                    upperArmAngle = 0.5;
-                    handDrop = 0;
-                    striking = false;
-                } else if (cycle < 0.35) {
-                    const f = (cycle - 0.15) / 0.2;
-                    lowerArmAngle = 0.9 + 0.35 * f;
-                    upperArmAngle = -0.35 * f;
-                    handDrop = 0.3 * f; // bring hand up slightly
-                    striking = false;
-                } else if (cycle < 0.55) {
-                    // strike down
-                    const f = (cycle - 0.35) / 0.2;
-                    lowerArmAngle = 1.25 - 0.55 * f;
-                    upperArmAngle = -0.35 + 0.55 * f;
-                    handDrop = 0.3 + 1.1 * f; // slam down onto blade
-                    striking = f > 0.85;
-                } else if (cycle < 0.8) {
-                    // brief rest
-                    lowerArmAngle = 0.7;
-                    upperArmAngle = 0.2;
-                    handDrop = 0.0;
-                    striking = false;
-                } else {
-                    // lift up for next strike
-                    const f = (cycle - 0.8) / 0.2;
-                    lowerArmAngle = 0.7 + 0.2 * f;
-                    upperArmAngle = 0.2;
-                    handDrop = 0;
-                    striking = false;
-                }
-
-                upperArm.rotation.z = upperArmAngle;
-                forearm.rotation.z = lowerArmAngle;
-                hand.position.y = 1.7 - handDrop;
-
-                // Metal heat (blade glows brightest right before/during strike)
-                const heat = Math.sin(cycle * Math.PI); // 0 -> 1 -> 0
-                bladeMat.emissiveIntensity = 0.9 + heat * 2.2;
-                bladeMat.color.setHSL(0.06 - heat * 0.02, 0.85, 0.24 + heat * 0.22);
-                forgeLight.intensity = 6 + heat * 10;
-                forgeLight.color.setHSL(0.06, 0.95, 0.5 + heat * 0.3);
-                emberLight.intensity = 2.2 + heat * 2.5;
-                furnaceGlow.material.opacity = 0.7 + heat * 0.3;
-
-                // Sparks on strike
-                if (striking) {
-                    emitSparks(new THREE.Vector3(0, 0.6, 0.7));
-                }
-
-                // Update sparks (fade: dead sparks sink below ground)
-                const posAttr = sparks.geometry.attributes.position;
-                const pArr = posAttr.array;
-                for (let i = 0; i < sparkCount; i++) {
-                    if (life[i] > 0) {
-                        life[i] -= 0.035;
-                        velocities[i].y -= 0.18;
-                        pArr[i * 3] += velocities[i].x * 0.016;
-                        pArr[i * 3 + 1] += velocities[i].y * 0.016;
-                        pArr[i * 3 + 2] += velocities[i].z * 0.016;
-                        if (life[i] <= 0) {
-                            pArr[i * 3 + 1] = -1.5;
-                        }
-                    } else if (pArr[i * 3 + 1] > -1.0) {
-                        pArr[i * 3 + 1] = -1.5;
-                    }
-                }
-                posAttr.needsUpdate = true;
-
-                // Embers rise from furnace
-                const eArr = emberGeo.attributes.position.array;
-                for (let i = 0; i < emberCount; i++) {
-                    eArr[i * 3 + 1] += emberVel[i].y * 0.02;
-                    if (eArr[i * 3 + 1] > 2.4) {
-                        eArr[i * 3] = (Math.random() - 0.5) * 2;
-                        eArr[i * 3 + 1] = 0.8;
-                        eArr[i * 3 + 2] = -1.6;
-                    }
-                }
-                emberGeo.attributes.position.needsUpdate = true;
-
-                // ----- Camera driven by scroll (3D movement) -----
-                const scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-                const scrollRatio = Math.min(1, Math.max(0, window.scrollY / scrollMax));
-
-                const baseRadius = -0.3 * Math.PI + scrollRatio * 0.85 * Math.PI;
-                const radiusBase = 13 - 3.5 * scrollRatio;
-                const heightBase = 4.5 + 9 * scrollRatio;
-
-                camera.position.x = Math.sin(baseRadius) * radiusBase;
-                camera.position.z = Math.cos(baseRadius) * radiusBase;
-                camera.position.y = heightBase;
-
-                // gentle live sway so it always feels alive
-                camera.position.x += Math.sin(t * 0.3) * 0.25;
-                camera.position.y += Math.sin(t * 0.4 + 1) * 0.15;
-
-                camera.lookAt(0, 2.4, -0.4);
-
-                renderer.render(scene, camera);
-            }
-            animate();
-
-            // ===== Resize =====
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-
-            // Only reveal the scene once it is rendering (fallback if blocked)
-            document.body.classList.add('has-forge');
-        })();
-    </script>
+    <script src="assets/script.js" defer></script>
 </body>
 </html>
