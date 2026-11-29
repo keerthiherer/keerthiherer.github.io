@@ -1,0 +1,11 @@
+{
+  "name": "keerthibalan-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "npm run verify && npm run build"
+  }
+}

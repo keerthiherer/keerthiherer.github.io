@@ -1,0 +1,174 @@
+{
+  "categories": [
+    "Hardware & Electronics",
+    "PCB Design & Prototyping",
+    "AI & Machine Learning",
+    "Robotics & Embedded Systems",
+    "Hackathons & Competitions",
+    "Singapore–India Hackathon",
+    "Startup & Melouz",
+    "Research & Engineering"
+  ],
+  "items": [
+    {
+      "id": "hw-01",
+      "title": "Embedded Sensor Bench",
+      "category": "Hardware & Electronics",
+      "description": "Illustrative visual for hands-on sensing, signal conditioning and microcontroller bring-up.",
+      "src": "assets/gallery/hardware-electronics.svg",
+      "alt": "Illustrative placeholder for Hardware & Electronics; replace with a real bench photograph.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "hw-02",
+      "title": "Signal Chain Notes",
+      "category": "Hardware & Electronics",
+      "description": "Power, sensing, conditioning, compute and telemetry treated as one hardware system.",
+      "src": "assets/gallery/hardware-electronics.svg",
+      "alt": "Illustrative placeholder for hardware signal-chain work.",
+      "aspect": "square",
+      "placeholder": true
+    },
+    {
+      "id": "pcb-01",
+      "title": "Layout Study",
+      "category": "PCB Design & Prototyping",
+      "description": "Schematic-to-layout workflow visual; no specific board or project is claimed.",
+      "src": "assets/gallery/pcb-prototyping.svg",
+      "alt": "Illustrative placeholder for PCB Design & Prototyping.",
+      "aspect": "portrait",
+      "placeholder": true
+    },
+    {
+      "id": "pcb-02",
+      "title": "Prototype Iteration",
+      "category": "PCB Design & Prototyping",
+      "description": "A neutral visual for bring-up, measurement and iteration.",
+      "src": "assets/gallery/pcb-prototyping.svg",
+      "alt": "Illustrative placeholder for prototype iteration.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "ai-01",
+      "title": "Edge Inference Map",
+      "category": "AI & Machine Learning",
+      "description": "Hardware-aware model development across constrained target devices.",
+      "src": "assets/gallery/ai-ml.svg",
+      "alt": "Illustrative placeholder for AI & Machine Learning work.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "ai-02",
+      "title": "Model-to-Device Pipeline",
+      "category": "AI & Machine Learning",
+      "description": "Dataset, training, optimisation and deployment planning shown as a pipeline.",
+      "src": "assets/gallery/ai-ml.svg",
+      "alt": "Illustrative placeholder for the model-to-device pipeline.",
+      "aspect": "portrait",
+      "placeholder": true
+    },
+    {
+      "id": "rob-01",
+      "title": "Autonomy Concepts",
+      "category": "Robotics & Embedded Systems",
+      "description": "Navigation, sensing and actuation concepts explored at system level.",
+      "src": "assets/gallery/robotics-embedded.svg",
+      "alt": "Illustrative placeholder for Robotics & Embedded Systems.",
+      "aspect": "square",
+      "placeholder": true
+    },
+    {
+      "id": "rob-02",
+      "title": "Control Loop Sketch",
+      "category": "Robotics & Embedded Systems",
+      "description": "Embedded control, telemetry and actuator integration visual.",
+      "src": "assets/gallery/robotics-embedded.svg",
+      "alt": "Illustrative placeholder for embedded control work.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "hack-01",
+      "title": "Team Build Session",
+      "category": "Hackathons & Competitions",
+      "description": "Neutral visual for competition development and rapid prototyping.",
+      "src": "assets/gallery/hackathons.svg",
+      "alt": "Illustrative placeholder for Hackathons & Competitions.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "hack-02",
+      "title": "Demo Day Board",
+      "category": "Hackathons & Competitions",
+      "description": "A generic presentation board visual; no award or ranking is implied.",
+      "src": "assets/gallery/hackathons.svg",
+      "alt": "Illustrative placeholder for a hackathon demo board.",
+      "aspect": "portrait",
+      "placeholder": true
+    },
+    {
+      "id": "sih-01",
+      "title": "Singapore–India Collaboration",
+      "category": "Singapore–India Hackathon",
+      "description": "Illustrative skyline and route motif for the 4th Edition event at SMU.",
+      "src": "assets/gallery/singapore-india.svg",
+      "alt": "Illustrative placeholder for the Singapore–India Hackathon 2026.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "sih-02",
+      "title": "Finalist Milestone",
+      "category": "Singapore–India Hackathon",
+      "description": "Neutral badge visual for finalist-from-India status; no rank or prize is claimed.",
+      "src": "assets/gallery/singapore-india.svg",
+      "alt": "Illustrative placeholder for the Singapore–India Hackathon finalist milestone.",
+      "aspect": "square",
+      "placeholder": true
+    },
+    {
+      "id": "startup-01",
+      "title": "Melouz Hardware Direction",
+      "category": "Startup & Melouz",
+      "description": "Audio hardware and embedded intelligence shown as a product-system visual.",
+      "src": "assets/gallery/startup-melouz.svg",
+      "alt": "Illustrative placeholder for Melouz hardware R&D.",
+      "aspect": "portrait",
+      "placeholder": true
+    },
+    {
+      "id": "startup-02",
+      "title": "Acoustic Prototype Study",
+      "category": "Startup & Melouz",
+      "description": "Hybrid driver, hardware EQ and DAC exploration; no launch claim.",
+      "src": "assets/gallery/startup-melouz.svg",
+      "alt": "Illustrative placeholder for acoustic prototype work.",
+      "aspect": "landscape",
+      "placeholder": true
+    },
+    {
+      "id": "research-01",
+      "title": "Engineering Research Thread",
+      "category": "Research & Engineering",
+      "description": "A visual index for CAD reasoning, DFX analysis and numerical validation.",
+      "src": "assets/gallery/research-engineering.svg",
+      "alt": "Illustrative placeholder for Research & Engineering.",
+      "aspect": "square",
+      "placeholder": true
+    },
+    {
+      "id": "research-02",
+      "title": "Portrait",
+      "category": "Research & Engineering",
+      "description": "Portrait of Keerthibalan G used as the only real photograph currently in the repository.",
+      "src": "profile.jpeg",
+      "alt": "Portrait of Keerthibalan G.",
+      "aspect": "portrait",
+      "placeholder": false
+    }
+  ]
+}

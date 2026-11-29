@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Melouz placeholder</title>
+  <desc id="desc">Illustrative smart-audio product diagram, not a real product photograph.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081724"/><stop offset="1" stop-color="#0c2333"/></linearGradient></defs>
+  <rect width="900" height="1100" fill="url(#bg)"/>
+  <path d="M260 380a190 190 0 0 1 380 0v250a190 190 0 0 1-380 0z" fill="none" stroke="#45d8ff" stroke-width="8"/>
+  <rect x="410" y="600" width="80" height="210" rx="35" fill="#0e2839" stroke="#6cf7a8" stroke-width="4"/>
+  <g stroke="#6cf7a8" stroke-width="6" stroke-linecap="round"><path d="M330 470v120M380 430v200M520 430v200M570 470v120"/></g>
+  <g fill="#ffd166"><circle cx="450" cy="330" r="12"/><circle cx="450" cy="710" r="12"/></g>
+  <text x="450" y="125" fill="#eaf4f7" font-family="Segoe UI, sans-serif" font-size="40" font-weight="700" text-anchor="middle">Startup &amp; Melouz</text>
+  <text x="450" y="170" fill="#9fb4c4" font-family="Consolas, monospace" font-size="17" letter-spacing="4" text-anchor="middle">ILLUSTRATIVE PLACEHOLDER</text>
+</svg>

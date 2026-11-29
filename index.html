@@ -26,7 +26,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -64,9 +64,12 @@
                     <li><a href="#about">About</a></li>
                     <li><a href="#expertise">Expertise</a></li>
                     <li><a href="#projects">Projects</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#global-hackathon">SIH 2026</a></li>
                     <li><a href="#melouz">Melouz</a></li>
                     <li><a href="#research">Research</a></li>
                     <li><a href="#journey">Journey</a></li>
+                    <li><a href="#updates">Updates</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -99,6 +102,16 @@
                         <li>IoT Systems</li>
                         <li>Product Development</li>
                     </ul>
+
+                    <div class="hero-highlight" data-hero-highlights>
+                        <p class="mono-label">Interactive project highlights</p>
+                        <div class="highlight-tabs" role="group" aria-label="Choose a project highlight">
+                            <button class="highlight-btn is-active" type="button" data-highlight="tinyforge" aria-pressed="true">TinyForge Studio</button>
+                            <button class="highlight-btn" type="button" data-highlight="melouz" aria-pressed="false">Melouz</button>
+                            <button class="highlight-btn" type="button" data-highlight="breathguard" aria-pressed="false">BreathGuard</button>
+                        </div>
+                        <p class="highlight-readout" id="heroFocusDetail">Hardware-aware TinyML tooling: device constraints, dataset work and edge deployment planning.</p>
+                    </div>
 
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="#projects">View Projects <span aria-hidden="true">↘</span></a>
@@ -427,8 +440,24 @@
             </div>
         </section>
 
+        <section class="section gallery-section" id="gallery" data-scene="gallery" aria-labelledby="galleryTitle">
+            <span class="section-index" aria-hidden="true">04 / GALLERY</span>
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Visual field notes</p>
+                    <h2 id="galleryTitle">Beyond the Code — My Engineering Journey</h2>
+                    <p class="section-sub">A filterable visual record of hardware, AI, robotics, competitions, startup work and research. Illustrations are labelled placeholders until real photographs are added.</p>
+                </div>
+
+                <div class="filter-bar gallery-filters" id="galleryFilters" role="group" aria-label="Filter gallery by category"></div>
+                <p class="filter-status" id="galleryStatus" role="status" aria-live="polite">Loading gallery…</p>
+                <div class="gallery-grid" id="galleryGrid"></div>
+                <p class="disclosure">Only the portrait is a real photograph currently in this repository. Replace placeholder entries with verified images in <code>assets/data/gallery.json</code>.</p>
+            </div>
+        </section>
+
         <section class="section" id="hardware" data-scene="hardware" aria-labelledby="hardwareTitle">
-            <span class="section-index" aria-hidden="true">04 / HARDWARE</span>
+            <span class="section-index" aria-hidden="true">05 / HARDWARE</span>
             <div class="container">
                 <div class="section-head reveal">
                     <p class="eyebrow">Hardware &amp; electronics</p>
@@ -479,7 +508,7 @@
         </section>
 
         <section class="section" id="ai-systems" data-scene="ai" aria-labelledby="aiTitle">
-            <span class="section-index" aria-hidden="true">05 / AI + EMBEDDED</span>
+            <span class="section-index" aria-hidden="true">06 / AI + EMBEDDED</span>
             <div class="container">
                 <div class="section-head reveal">
                     <p class="eyebrow">AI and embedded systems</p>
@@ -514,7 +543,7 @@
         </section>
 
         <section class="section melouz-section" id="melouz" data-scene="melouz" aria-labelledby="melouzTitle">
-            <span class="section-index" aria-hidden="true">06 / STARTUP</span>
+            <span class="section-index" aria-hidden="true">07 / STARTUP</span>
             <div class="container">
                 <div class="melouz-shell reveal">
                     <div class="melouz-intro">
@@ -544,7 +573,7 @@
         </section>
 
         <section class="section" id="achievements" data-scene="achievements" aria-labelledby="achievementsTitle">
-            <span class="section-index" aria-hidden="true">07 / ACHIEVEMENTS</span>
+            <span class="section-index" aria-hidden="true">08 / ACHIEVEMENTS</span>
             <div class="container">
                 <div class="section-head reveal">
                     <p class="eyebrow">Recognition &amp; milestones</p>
@@ -562,8 +591,51 @@
             </div>
         </section>
 
+        <section class="section global-section" id="global-hackathon" data-scene="global" aria-labelledby="globalTitle">
+            <span class="section-index" aria-hidden="true">09 / GLOBAL</span>
+            <div class="container">
+                <div class="global-shell reveal">
+                    <div class="global-copy">
+                        <p class="eyebrow" data-event-eyebrow>International innovation &amp; global collaboration</p>
+                        <h2 id="globalTitle" data-event-title>4th Edition — Singapore–India Hackathon 2026</h2>
+                        <p class="global-result" data-event-result>Finalist from India</p>
+                        <p class="global-college" data-event-college>Represented Rajalakshmi Engineering College, Chennai</p>
+                        <p class="global-collaboration" data-event-collaboration>An international forum connecting Indian and Singapore student innovators around industry and societal challenges across multiple innovation tracks.</p>
+
+                        <ul class="event-meta" data-event-meta>
+                            <li><small>Dates</small><strong>15–17 November 2026</strong></li>
+                            <li><small>Venue</small><strong>Singapore Management University (SMU), Singapore</strong></li>
+                        </ul>
+                        <div class="event-organisers" data-event-organisers>
+                            <span>SMU Institute of Innovation and Entrepreneurship</span>
+                            <span>AICTE</span>
+                            <span>India's Ministry of Education Innovation Cell</span>
+                            <span>In collaboration with TiE Singapore</span>
+                        </div>
+                        <div class="event-actions">
+                            <button class="btn btn-primary" type="button" id="eventDetailsButton">View milestone details <span aria-hidden="true">↗</span></button>
+                            <a class="btn btn-outline" href="#gallery">See the gallery</a>
+                        </div>
+                    </div>
+
+                    <div class="global-visual" aria-hidden="true">
+                        <img class="skyline-layer" src="assets/gallery/singapore-india.svg" alt="" loading="lazy" decoding="async">
+                        <div class="global-badge"><span>FINALIST</span><strong>FROM INDIA</strong><small>4TH EDITION · 2026</small></div>
+                        <svg class="bilateral-route" viewBox="0 0 500 120" fill="none">
+                            <path d="M20 90C140 30 250 110 480 40" stroke="url(#routeGrad)" stroke-width="3" stroke-dasharray="10 8"/>
+                            <circle cx="20" cy="90" r="8" fill="#ffd166"/><circle cx="480" cy="40" r="8" fill="#45d8ff"/>
+                            <defs><linearGradient id="routeGrad" x1="20" y1="90" x2="480" y2="40"><stop stop-color="#ffd166"/><stop offset="1" stop-color="#45d8ff"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="event-gallery" id="eventGallery" role="group" aria-label="Singapore–India Hackathon gallery"></div>
+                <p class="editable-note" data-event-challenge-note>Challenge title, problem statement, team name and outcome beyond finalist status have not been supplied. Edit this value in assets/data/events.json when verified.</p>
+            </div>
+        </section>
+
         <section class="section" id="research" data-scene="research" aria-labelledby="researchTitle">
-            <span class="section-index" aria-hidden="true">08 / RESEARCH</span>
+            <span class="section-index" aria-hidden="true">10 / RESEARCH</span>
             <div class="container">
                 <div class="section-head reveal">
                     <p class="eyebrow">Research &amp; publications</p>
@@ -581,27 +653,86 @@
         </section>
 
         <section class="section" id="journey" data-scene="journey" aria-labelledby="journeyTitle">
-            <span class="section-index" aria-hidden="true">09 / JOURNEY</span>
+            <span class="section-index" aria-hidden="true">11 / JOURNEY</span>
             <div class="container">
                 <div class="section-head reveal">
                     <p class="eyebrow">Engineering journey</p>
                     <h2 id="journeyTitle">Timeline</h2>
                     <p class="section-sub">Ordered chronologically where dates are verified; undated milestones appear as ongoing or unnumbered entries.</p>
                 </div>
-                <ol class="timeline">
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">2025</span><div class="timeline-body"><h3>Smart India Hackathon 2025 — Hardware Edition Winner</h3><p>National hackathon recognition for hardware-focused engineering work.</p><span class="timeline-kind">Recognition</span></div></li>
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">2026</span><div class="timeline-body"><h3>BreathGuard — SIH 2026, PS-26230</h3><p>Multimodal intoxication screening prototype and competition development.</p><span class="timeline-kind">Competition</span></div></li>
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">2026</span><div class="timeline-body"><h3>Underwater Autonomous Systems — NSCOT 2026</h3><p>Research exploration across AUV architecture, acoustic communication, navigation and sensing.</p><span class="timeline-kind">Research</span></div></li>
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Ongoing</span><div class="timeline-body"><h3>Founder &amp; CEO, Melouz</h3><p>Building smart audio technology, embedded intelligence and internal product systems.</p><span class="timeline-kind">Entrepreneurship</span></div></li>
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Cohort 7</span><div class="timeline-body"><h3>iTNT Pathfinder Incubation Programme</h3><p>Selected for the incubation programme. Year not published here.</p><span class="timeline-kind">Incubation</span></div></li>
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Published</span><div class="timeline-body"><h3>IEEE research publication</h3><p>Publication work; citation details available on request.</p><span class="timeline-kind">Research</span></div></li>
-                    <li class="timeline-item reveal"><div class="timeline-node" aria-hidden="true"></div><span class="timeline-date">Applicant</span><div class="timeline-body"><h3>Patent applicant</h3><p>Patent application work; identifier intentionally not published.</p><span class="timeline-kind">Innovation</span></div></li>
+                <ol class="timeline" id="timeline">
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">2025</span><span class="timeline-summary"><strong>Smart India Hackathon 2025 — Hardware Edition Winner</strong><small>National hackathon recognition for hardware-focused engineering work.</small></span><span class="timeline-kind">Recognition</span></summary>
+                            <div class="timeline-detail"><p>Recognised in the Hardware Edition of Smart India Hackathon 2025. Specific project title and award details have not been published here.</p></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">2026</span><span class="timeline-summary"><strong>BreathGuard — SIH 2026, PS-26230</strong><small>Multimodal intoxication screening prototype and competition development.</small></span><span class="timeline-kind">Competition</span></summary>
+                            <div class="timeline-detail"><p>Explored sensor and data integration with AI-assisted analysis for a repeatable field-screening workflow. No victory claim is made.</p></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">15–17 Nov 2026</span><span class="timeline-summary"><strong>4th Edition — Singapore–India Hackathon 2026</strong><small>Finalist from India at SMU, Singapore.</small></span><span class="timeline-kind">Global</span></summary>
+                            <div class="timeline-detail"><img src="assets/gallery/singapore-india.svg" alt="Illustrative placeholder for the Singapore–India Hackathon milestone." width="600" height="360" loading="lazy" decoding="async"><p>Represented Rajalakshmi Engineering College, Chennai, at an international innovation forum organised by SMU Institute of Innovation and Entrepreneurship, AICTE and India's Ministry of Education Innovation Cell, in collaboration with TiE Singapore.</p><a href="#global-hackathon">Open milestone detail ↗</a></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">2026</span><span class="timeline-summary"><strong>Underwater Autonomous Systems — NSCOT 2026</strong><small>Research exploration across AUV architecture, acoustic communication, navigation and sensing.</small></span><span class="timeline-kind">Research</span></summary>
+                            <div class="timeline-detail"><p>Researched navigation, communication and actuation constraints together, separating implemented work from concept-level architecture.</p></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">Ongoing</span><span class="timeline-summary"><strong>Founder &amp; CEO, Melouz</strong><small>Building smart audio technology, embedded intelligence and internal product systems.</small></span><span class="timeline-kind">Entrepreneurship</span></summary>
+                            <div class="timeline-detail"><img src="assets/gallery/startup-melouz.svg" alt="Illustrative placeholder for Melouz hardware R&amp;D." width="600" height="360" loading="lazy" decoding="async"><p>Hardware R&amp;D around hybrid Piezo-Dynamic drivers, hardware equalisation, DAC electronics and on-device audio intelligence.</p><a href="#melouz">Open startup section ↗</a></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">Cohort 7</span><span class="timeline-summary"><strong>iTNT Pathfinder Incubation Programme</strong><small>Selected for the incubation programme. Year not published here.</small></span><span class="timeline-kind">Incubation</span></summary>
+                            <div class="timeline-detail"><p>Incubation programme selection. Additional dates and programme details have not been supplied.</p></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">Published</span><span class="timeline-summary"><strong>IEEE research publication</strong><small>Publication work; citation details available on request.</small></span><span class="timeline-kind">Research</span></summary>
+                            <div class="timeline-detail"><p>Research and publication activity in engineering topics. Full citation is intentionally omitted until verified.</p></div>
+                        </details>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <details>
+                            <summary><span class="timeline-node" aria-hidden="true"></span><span class="timeline-date">Applicant</span><span class="timeline-summary"><strong>Patent applicant</strong><small>Patent application work; identifier intentionally not published.</small></span><span class="timeline-kind">Innovation</span></summary>
+                            <div class="timeline-detail"><p>Patent application work. No application number or claim details are shown.</p></div>
+                        </details>
+                    </li>
                 </ol>
             </div>
         </section>
 
+        <section class="section updates-section" id="updates" data-scene="updates" aria-labelledby="updatesTitle">
+            <span class="section-index" aria-hidden="true">12 / UPDATES</span>
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Social signal</p>
+                    <h2 id="updatesTitle">From My Desk — Latest Updates</h2>
+                    <p class="section-sub">Recent public posts from Instagram and LinkedIn, shown only when a configured server-side adapter returns real data.</p>
+                </div>
+                <div class="feed-toolbar reveal">
+                    <a class="btn btn-ghost" href="https://www.instagram.com/keerthibalan.g/" target="_blank" rel="noopener noreferrer">View Instagram ↗</a>
+                    <a class="btn btn-ghost" href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener noreferrer">View LinkedIn ↗</a>
+                </div>
+                <p class="feed-status" id="feedStatus" role="status" aria-live="polite">Checking feed configuration…</p>
+                <div class="social-grid" id="socialGrid"></div>
+                <p class="disclosure">No posts are bundled and no profile is scraped. Tokens stay in the server-side adapter; the browser only reads the published JSON endpoint.</p>
+            </div>
+        </section>
+
         <section class="section contact-section" id="contact" data-scene="contact" aria-labelledby="contactTitle">
-            <span class="section-index" aria-hidden="true">10 / CONTACT</span>
+            <span class="section-index" aria-hidden="true">13 / CONTACT</span>
             <div class="container contact-wrap">
                 <div class="section-head reveal">
                     <p class="eyebrow">Comms link</p>
@@ -642,12 +773,57 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <p>© <span id="year">2026</span> Keerthibalan G. Electronics &amp; Communication Engineer.</p>
-            <div><a href="#top">Back to top ↑</a><a href="https://github.com/keerthiherer" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <span class="footer-mark" aria-hidden="true">KG</span>
+                <div>
+                    <h2>Keerthibalan G.</h2>
+                    <p>Electronics &amp; Communication Engineer building intelligent hardware, Edge AI and connected products.</p>
+                </div>
+            </div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <p>Explore</p>
+                <a href="#projects">Projects</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#global-hackathon">Singapore–India Hackathon</a>
+                <a href="#updates">Latest updates</a>
+            </nav>
+            <div class="footer-contact">
+                <p>Comms link</p>
+                <a href="mailto:keerthibalan401@gmail.com">keerthibalan401@gmail.com ↗</a>
+                <div class="footer-socials">
+                    <a href="https://github.com/keerthiherer" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/keerthibalan-g-646772263/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.instagram.com/keerthibalan.g/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-base">
+            <p>© <span id="year">2026</span> Keerthibalan G. Built as a static, evidence-first portfolio.</p>
+            <button class="footer-top" type="button" id="backToTop">Back to top ↑</button>
         </div>
     </footer>
 
-    <script src="assets/script.js" defer></script>
+    <dialog class="content-modal" id="contentModal" aria-labelledby="modalTitle">
+        <div class="modal-shell">
+            <button class="modal-close" type="button" data-close-modal aria-label="Close details">×</button>
+            <p class="eyebrow" data-modal-eyebrow></p>
+            <h2 id="modalTitle" data-modal-title>Details</h2>
+            <p class="modal-meta" data-modal-meta></p>
+            <div class="modal-content" data-modal-content></div>
+        </div>
+    </dialog>
+
+    <dialog class="lightbox" id="lightboxDialog" aria-labelledby="lightboxCaption">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image viewer">×</button>
+        <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image">←</button>
+        <figure>
+            <img src="assets/gallery/hardware-electronics.svg" alt="" data-lightbox-image>
+            <figcaption id="lightboxCaption" data-lightbox-caption>Gallery image viewer</figcaption>
+        </figure>
+        <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="Next image">→</button>
+    </dialog>
+
+    <script type="module" src="assets/script.js"></script>
 </body>
 </html>

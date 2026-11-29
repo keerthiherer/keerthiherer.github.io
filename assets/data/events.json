@@ -1,0 +1,26 @@
+{
+  "singaporeIndiaHackathon": {
+    "eyebrow": "International innovation & global collaboration",
+    "title": "4th Edition — Singapore–India Hackathon 2026",
+    "result": "Finalist from India",
+    "college": "Rajalakshmi Engineering College, Chennai",
+    "dates": "15–17 November 2026",
+    "venue": "Singapore Management University (SMU), Singapore",
+    "organisers": [
+      "SMU Institute of Innovation and Entrepreneurship",
+      "AICTE",
+      "India's Ministry of Education Innovation Cell"
+    ],
+    "partner": "In collaboration with TiE Singapore",
+    "collaboration": "An international forum connecting Indian and Singapore student innovators around industry and societal challenges across multiple innovation tracks.",
+    "themes": [
+      "International collaboration",
+      "Industry challenges",
+      "Societal innovation",
+      "Multiple innovation tracks"
+    ],
+    "challenge": null,
+    "challengeNote": "Challenge title, problem statement, team name and outcome beyond finalist status have not been supplied. Edit this value in assets/data/events.json when verified.",
+    "galleryCategory": "Singapore–India Hackathon"
+  }
+}

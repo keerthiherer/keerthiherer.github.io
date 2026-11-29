@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Singapore–India Hackathon placeholder</title>
+  <desc id="desc">Illustrative Singapore skyline and India-to-Singapore route motif, not a real event photograph.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#07131f"/><stop offset=".65" stop-color="#0b2232"/><stop offset="1" stop-color="#071019"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffb84d"/><stop offset=".5" stop-color="#6cf7a8"/><stop offset="1" stop-color="#45d8ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <g fill="#0e2a3d" stroke="#31566b" stroke-width="2">
+    <rect x="100" y="430" width="80" height="250"/><rect x="200" y="360" width="90" height="320"/><rect x="310" y="470" width="70" height="210"/>
+    <rect x="410" y="300" width="100" height="380"/><rect x="530" y="410" width="80" height="270"/><rect x="630" y="250" width="110" height="430"/>
+    <rect x="760" y="380" width="90" height="300"/><rect x="870" y="320" width="100" height="360"/><rect x="990" y="450" width="90" height="230"/>
+  </g>
+  <path d="M120 590C320 520 430 620 600 560S880 500 1080 570" fill="none" stroke="url(#line)" stroke-width="5" stroke-dasharray="14 10"/>
+  <g fill="#6cf7a8"><circle cx="120" cy="590" r="10"/><circle cx="1080" cy="570" r="10"/></g>
+  <path d="M600 250l18 38 42 6-30 30 7 42-37-20-38 20 7-42-30-30 42-6z" fill="#ffd166" opacity=".9"/>
+  <text x="600" y="115" fill="#eaf4f7" font-family="Segoe UI, sans-serif" font-size="38" font-weight="700" text-anchor="middle">Singapore–India Hackathon</text>
+  <text x="600" y="158" fill="#9fb4c4" font-family="Consolas, monospace" font-size="17" letter-spacing="4" text-anchor="middle">ILLUSTRATIVE PLACEHOLDER · ADD REAL EVENT PHOTO</text>
+</svg>

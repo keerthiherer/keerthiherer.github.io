@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Research &amp; Engineering placeholder</title>
+  <desc id="desc">Illustrative engineering research diagram, not a real photograph.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07151f"/><stop offset="1" stop-color="#0b2130"/></linearGradient></defs>
+  <rect width="1000" height="1000" fill="url(#bg)"/>
+  <g fill="none" stroke="#31566b" stroke-width="2"><path d="M120 760L340 540L500 680L700 420L880 520"/><path d="M120 620L320 420L500 540L690 300L880 380"/><path d="M120 500L300 300L500 400L680 180L880 260"/></g>
+  <g fill="#6cf7a8"><circle cx="340" cy="540" r="14"/><circle cx="500" cy="680" r="14"/><circle cx="700" cy="420" r="14"/><circle cx="880" cy="520" r="14"/></g>
+  <rect x="390" y="390" width="220" height="220" rx="18" fill="#0d2637" stroke="#45d8ff" stroke-width="3"/>
+  <text x="500" y="520" fill="#eaf4f7" font-family="Consolas, monospace" font-size="46" text-anchor="middle">R&amp;D</text>
+  <text x="500" y="125" fill="#eaf4f7" font-family="Segoe UI, sans-serif" font-size="36" font-weight="700" text-anchor="middle">Research &amp; Engineering</text>
+  <text x="500" y="170" fill="#9fb4c4" font-family="Consolas, monospace" font-size="16" letter-spacing="4" text-anchor="middle">ILLUSTRATIVE PLACEHOLDER</text>
+</svg>

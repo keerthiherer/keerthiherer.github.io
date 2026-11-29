@@ -1,0 +1,9 @@
+{
+  "endpoint": "",
+  "maxPosts": 4,
+  "fallbackFile": "assets/data/social-fallback.json",
+  "profileUrls": {
+    "instagram": "https://www.instagram.com/keerthibalan.g/",
+    "linkedin": "https://www.linkedin.com/in/keerthibalan-g-646772263/"
+  }
+}
