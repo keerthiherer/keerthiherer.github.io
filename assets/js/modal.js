@@ -29,6 +29,21 @@ export function openCardModal(card) {
     const foot = card.querySelector(".card-foot")?.cloneNode(true);
     const nodes = [];
 
+    if (tags) {
+        tags.querySelectorAll(".tag-button").forEach((button) => {
+            const staticTag = document.createElement("span");
+            staticTag.className = "tag-static";
+            staticTag.textContent = button.textContent;
+            button.replaceWith(staticTag);
+        });
+    }
+    if (foot) {
+        foot.querySelectorAll(".details-btn").forEach((button) => button.remove());
+        foot.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener("click", () => dialog.close());
+        });
+    }
+
     if (icon || status) {
         const row = document.createElement("div");
         row.className = "card-top";

@@ -2,12 +2,13 @@ import { formatDate, truncate } from "./data.js";
 
 const grid = document.getElementById("socialGrid");
 const status = document.getElementById("feedStatus");
+const refreshButton = document.getElementById("feedRefresh");
 
 function safeUrl(value, fallback = "#") {
     if (!value) return fallback;
     try {
         const url = new URL(value, window.location.href);
-        return ["http:", "https:"].includes(url.protocol) ? url.href : fallback;
+        return url.protocol === "https:" ? url.href : fallback;
     } catch {
         return fallback;
     }
@@ -157,28 +158,58 @@ export async function initSocialFeed(config) {
 
     if (!config.endpoint) {
         renderFallback(config, "Feed adapter not configured. Showing profile links only.", fallback);
+        if (refreshButton) {
+            refreshButton.disabled = true;
+            refreshButton.textContent = "Refresh unavailable";
+        }
         return;
     }
 
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 8000);
-
-    try {
-        const response = await fetch(config.endpoint, { signal: controller.signal, cache: "no-cache" });
-        if (!response.ok) throw new Error(`Feed endpoint returned ${response.status}`);
-        const payload = await response.json();
-        const posts = collectPosts(payload).slice(0, config.maxPosts || 4);
-
-        if (!posts.length) {
-            renderFallback(config, payload.warning || "Feed connected but no recent posts are available. Showing profile links only.", fallback);
-            return;
+    async function refreshFeed() {
+        if (refreshButton) {
+            refreshButton.disabled = true;
+            refreshButton.textContent = "Refreshing…";
         }
+        status.textContent = "Refreshing updates…";
 
-        grid.replaceChildren(...posts.map((post) => createPostCard(post, config.profileUrls?.[post.platform.toLowerCase()])));
-        status.textContent = payload.warning || (payload.stale ? "Showing cached posts while the live feed refreshes." : "Showing recent public posts through the configured server-side adapter.");
-    } catch (error) {
-        renderFallback(config, `Live feed unavailable (${error.message}). Showing verified profile links only.`, fallback);
-    } finally {
-        window.clearTimeout(timeout);
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 8000);
+
+        try {
+            const response = await fetch(config.endpoint, { signal: controller.signal, cache: "no-cache" });
+            if (!response.ok) throw new Error(`Feed endpoint returned ${response.status}`);
+            const payload = await response.json();
+            const posts = collectPosts(payload).slice(0, config.maxPosts || 4);
+
+            if (!posts.length) {
+                renderFallback(config, payload.warning || "Feed connected but no recent posts are available. Showing profile links only.", fallback);
+                return;
+            }
+
+            grid.replaceChildren(...posts.map((post) => createPostCard(post, config.profileUrls?.[post.platform.toLowerCase()])));
+            const base = payload.warning || (payload.stale ? "Showing cached posts while the live feed refreshes." : "Showing recent public posts through the configured server-side adapter.");
+            status.textContent = `${base} Updated ${new Date().toLocaleTimeString()}.`;
+        } catch (error) {
+            renderFallback(config, `Live feed unavailable (${error.message}). Showing verified profile links only.`, fallback);
+        } finally {
+            window.clearTimeout(timeout);
+            if (refreshButton) {
+                refreshButton.disabled = false;
+                refreshButton.textContent = "Refresh updates";
+            }
+        }
+    }
+
+    refreshButton?.addEventListener("click", () => refreshFeed());
+    await refreshFeed();
+
+    const intervalMs = Math.max(0, Number(config.refreshIntervalMs) || 900000);
+    if (intervalMs > 0) {
+        window.setInterval(() => {
+            if (!document.hidden) refreshFeed();
+        }, intervalMs);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) refreshFeed();
+        });
     }
 }

@@ -1,6 +1,7 @@
 {
   "endpoint": "",
   "maxPosts": 4,
+  "refreshIntervalMs": 900000,
   "fallbackFile": "assets/data/social-fallback.json",
   "profileUrls": {
     "instagram": "https://www.instagram.com/keerthibalan.g/",

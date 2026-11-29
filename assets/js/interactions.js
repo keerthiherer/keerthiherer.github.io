@@ -3,6 +3,10 @@ import { openCardModal } from "./modal.js";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 
+function isLowPower() {
+    return navigator.connection?.saveData === true || window.innerWidth < 640;
+}
+
 const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
 const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 
@@ -72,6 +76,9 @@ function initNavigation() {
         if (nav.contains(event.target) || toggle.contains(event.target)) return;
         setMenu(false);
     });
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 1180 && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
+    });
 }
 
 function initScrollState() {
@@ -94,12 +101,20 @@ function initScrollState() {
         sections.forEach((section) => {
             if (window.scrollY >= section.offsetTop - 140) currentId = section.id;
         });
-        navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${currentId}`));
+        navLinks.forEach((link) => {
+            const active = link.getAttribute("href") === `#${currentId}`;
+            link.classList.toggle("is-active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        });
 
-        if (!reduceMotion) {
+        if (!reduceMotion && !isLowPower()) {
             const shift = Math.min(window.scrollY, 900) * -0.035;
             if (scopeFrame) scopeFrame.style.setProperty("--scroll-shift", `${shift}px`);
             if (skyline) skyline.style.setProperty("--skyline-shift", `${Math.min(window.scrollY, 900) * 0.012}px`);
+        } else {
+            if (scopeFrame) scopeFrame.style.removeProperty("--scroll-shift");
+            if (skyline) skyline.style.removeProperty("--skyline-shift");
         }
         ticking = false;
     }
@@ -280,6 +295,48 @@ function initProjectModals() {
     });
 }
 
+function initProjectInteractions() {
+    document.querySelectorAll(".project-card").forEach((card) => {
+        card.querySelectorAll(".tag-list li").forEach((tag) => {
+            if (tag.querySelector(".tag-button")) return;
+            const label = tag.textContent.trim();
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "tag-button";
+            button.textContent = label;
+            button.setAttribute("aria-pressed", "false");
+            tag.textContent = "";
+            tag.classList.add("has-tag-button");
+            tag.appendChild(button);
+
+            button.addEventListener("click", () => {
+                const active = button.getAttribute("aria-pressed") === "true";
+                button.setAttribute("aria-pressed", String(!active));
+                button.classList.toggle("is-active", !active);
+            });
+        });
+
+        if (!finePointer || reduceMotion || isLowPower()) return;
+
+        card.addEventListener("pointermove", (event) => {
+            if (event.pointerType !== "mouse") return;
+            const rect = card.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width - 0.5;
+            const py = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.setProperty("--rx", `${(-py * 5).toFixed(2)}deg`);
+            card.style.setProperty("--ry", `${(px * 5).toFixed(2)}deg`);
+            card.style.setProperty("--tx", `${(px * 4).toFixed(2)}px`);
+            card.style.setProperty("--ty", `${(py * 4).toFixed(2)}px`);
+        });
+        card.addEventListener("pointerleave", () => {
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+            card.style.setProperty("--tx", "0px");
+            card.style.setProperty("--ty", "0px");
+        });
+    });
+}
+
 function initTimeline() {
     const details = Array.from(document.querySelectorAll(".timeline details"));
     details.forEach((item) => {
@@ -293,7 +350,7 @@ function initTimeline() {
 }
 
 function initOscilloscope() {
-    if (reduceMotion) return;
+    if (reduceMotion || isLowPower()) return;
     const panel = document.querySelector(".scope-panel");
     const wave = document.querySelector(".scope-wave");
     if (!panel || !wave) return;
@@ -329,7 +386,7 @@ function initOscilloscope() {
 }
 
 function initPointerEffects() {
-    if (!finePointer || reduceMotion) return;
+    if (!finePointer || reduceMotion || isLowPower()) return;
 
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
@@ -388,6 +445,7 @@ export function initCoreInteractions() {
     initProjectFilters();
     initTabs();
     initHeroHighlights();
+    initProjectInteractions();
     initProjectModals();
     initTimeline();
     initOscilloscope();

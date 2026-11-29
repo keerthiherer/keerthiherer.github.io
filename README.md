@@ -53,17 +53,22 @@ Edit `assets/data/events.json` when verified details are available. The current 
 
 ## Social feed integration
 
-The browser never holds tokens and never scrapes profile pages. Set `endpoint` in `assets/data/social-feed.json` to the deployed Worker path, for example `/social-feed` when the Worker is routed on the same custom domain.
+The browser never holds tokens and never scrapes profile pages. Set `endpoint` in `assets/data/social-feed.json` to the deployed Worker path, for example `/social-feed` when the Worker is routed on the same custom domain. The browser refreshes the feed on load, on the manual button and every `refreshIntervalMs` while the tab is visible; the default is `900000` ms.
 
 Deploy `serverless/social-feed.worker.js` as a Cloudflare Worker with these bindings:
 
 - `SOCIAL_FEED_ALLOWED_ORIGIN` — exact site origin, or `*`
+- `SOCIAL_FEED_ORIGIN` — origin used by scheduled refreshes when building image-proxy URLs
 - `INSTAGRAM_USER_ID`, `INSTAGRAM_ACCESS_TOKEN` — Instagram Graph API media access
 - `SOCIAL_TOKENS` optional KV namespace storing `instagram_access_token`
 - `INSTAGRAM_GRAPH_BASE` optional API version override
+- `INSTAGRAM_LIMIT` optional media limit; defaults to `4`
 - `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_PERSON_URN` optional approved personal-post access
-- `LINKEDIN_FEED_URL` optional approved provider endpoint returning `{ posts: [...] }`
+- `LINKEDIN_FEED_URL` optional approved HTTPS provider endpoint returning `{ posts: [...] }`
+- `LINKEDIN_FEED_HOSTS` optional comma-separated HTTPS host allowlist for `LINKEDIN_FEED_URL`
 - `LINKEDIN_PROFILE_URL` optional fallback profile link
+- `LINKEDIN_MEDIA_HOSTS` optional comma-separated image host allowlist; defaults to `media.licdn.com`
+- `LINKEDIN_LIMIT` optional post limit; defaults to `4`
 - `SOCIAL_CACHE` optional KV namespace; `SOCIAL_CACHE_TTL` defaults to `900` seconds
 - `LINKEDIN_API_VERSION` defaults to `202611`
 
@@ -72,7 +77,9 @@ The Worker calls official endpoints only:
 - Instagram Graph API: <https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started>
 - LinkedIn Posts API: <https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api?view=li-lms-2026-11>
 
-Instagram long-lived tokens should be refreshed server-side and stored in `SOCIAL_TOKENS`; never put an access token in `assets/data/social-feed.json` or any client file. LinkedIn personal feed retrieval requires an approved app with `r_member_social`; LinkedIn's built-in single-post embed does not auto-update and is not used as a feed. If an API is unavailable, the site shows verified profile links or only manually verified posts from `social-fallback.json`.
+Instagram long-lived tokens should be refreshed server-side and stored in `SOCIAL_TOKENS`; never put an access token in `assets/data/social-feed.json` or any client file. LinkedIn personal feed retrieval requires an approved app with `r_member_social`; LinkedIn's built-in single-post embed does not auto-update and is not used as a feed. LinkedIn REST post images are served through the Worker's `/social-feed-image` proxy so short-lived `downloadUrl` values and bearer tokens never reach the browser. If an API is unavailable, the site shows verified profile links or only manually verified posts from `social-fallback.json`.
+
+A Cloudflare cron trigger can call the Worker's `scheduled` handler to refresh the KV cache before visitors arrive. The Worker serves cached JSON until `SOCIAL_CACHE_TTL` expires and falls back to stale cached posts if both live providers fail.
 
 ## Deployment
 
