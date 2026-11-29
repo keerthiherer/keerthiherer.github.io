@@ -131,8 +131,8 @@ function renderFallback(config, message, fallback) {
     }
 
     grid.replaceChildren(
-        createProfileCard("Instagram", urls.instagram, "No posts are bundled locally. Connect the Instagram Graph API adapter to show real updates."),
-        createProfileCard("LinkedIn", urls.linkedin, "No posts are bundled locally. LinkedIn requires an approved API route or a verified manual post.")
+        createProfileCard("Instagram", urls.instagram, "Recent public posts will appear here when the Instagram feed is connected."),
+        createProfileCard("LinkedIn", urls.linkedin, "Recent public posts will appear here when an approved LinkedIn feed is connected.")
     );
     status.textContent = message;
 }
@@ -157,7 +157,7 @@ export async function initSocialFeed(config) {
     }
 
     if (!config.endpoint) {
-        renderFallback(config, "Feed adapter not configured. Showing profile links only.", fallback);
+        renderFallback(config, "Live updates are not connected yet. Visit the profiles above.", fallback);
         if (refreshButton) {
             refreshButton.disabled = true;
             refreshButton.textContent = "Refresh unavailable";
@@ -182,15 +182,15 @@ export async function initSocialFeed(config) {
             const posts = collectPosts(payload).slice(0, config.maxPosts || 4);
 
             if (!posts.length) {
-                renderFallback(config, payload.warning || "Feed connected but no recent posts are available. Showing profile links only.", fallback);
+                renderFallback(config, "No recent public posts to show. Visit the profiles above.", fallback);
                 return;
             }
 
             grid.replaceChildren(...posts.map((post) => createPostCard(post, config.profileUrls?.[post.platform.toLowerCase()])));
-            const base = payload.warning || (payload.stale ? "Showing cached posts while the live feed refreshes." : "Showing recent public posts through the configured server-side adapter.");
+            const base = payload.stale ? "Showing cached posts while live updates refresh." : "Showing recent public posts from connected profiles.";
             status.textContent = `${base} Updated ${new Date().toLocaleTimeString()}.`;
         } catch (error) {
-            renderFallback(config, `Live feed unavailable (${error.message}). Showing verified profile links only.`, fallback);
+            renderFallback(config, "Live updates are temporarily unavailable. Visit the profiles above.", fallback);
         } finally {
             window.clearTimeout(timeout);
             if (refreshButton) {

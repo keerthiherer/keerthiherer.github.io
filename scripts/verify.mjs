@@ -70,6 +70,9 @@ async function checkGallery(data) {
         if (!categories.has(item.category)) fail(`gallery.json: unknown category ${item.category}`);
         if (!item.src || !(await exists(item.src))) fail(`gallery.json: missing image ${item.src}`);
     }
+    if (gallery.items.length < 20) fail(`gallery.json: expected at least 20 items, got ${gallery.items.length}`);
+    const realCount = gallery.items.filter((item) => item.placeholder === false).length;
+    if (realCount < 8) fail(`gallery.json: expected at least 8 verified images, got ${realCount}`);
 }
 
 async function checkEvent(data) {
@@ -84,6 +87,36 @@ async function checkEvent(data) {
     if (!gallery?.items?.some((item) => item.category === category)) {
         fail(`events.json: galleryCategory ${category} has no matching gallery items`);
     }
+    if (!/runner-up/i.test(event.result || "")) fail("events.json: result must state runner-up");
+    if (!event.team) fail("events.json: missing team");
+    if (!event.sourceUrl) fail("events.json: missing sourceUrl");
+}
+
+async function checkCopy(sources) {
+    const forbidden = [
+        "Checking feed configuration",
+        "Feed adapter not configured",
+        "Live feed unavailable",
+        "No posts are bundled",
+        "Finalist from India",
+        "finalist-from-India",
+        "not been supplied",
+        "intentionally omitted",
+        "available on request"
+    ];
+    for (const [name, text] of sources) {
+        const lower = text.toLowerCase();
+        forbidden.forEach((phrase) => {
+            if (lower.includes(phrase.toLowerCase())) fail(`${name}: contains stale copy "${phrase}"`);
+        });
+    }
+}
+
+async function checkFeatures(html) {
+    const interactions = await readFile(path.join(root, "assets/js/interactions.js"), "utf8");
+    if (!html.includes("data-achievement-step")) fail("index.html: missing achievement story steps");
+    if (!interactions.includes("function initAchievementStory()")) fail("interactions.js: missing initAchievementStory definition");
+    if (!interactions.includes("initAchievementStory();")) fail("interactions.js: initAchievementStory is not called");
 }
 
 async function main() {
@@ -93,6 +126,14 @@ async function main() {
     const data = await checkJson();
     await checkGallery(data);
     await checkEvent(data);
+    await checkFeatures(html);
+
+    const copySources = [
+        ["index.html", html],
+        ["README.md", await readFile(path.join(root, "README.md"), "utf8")],
+        ["assets/js/social-feed.js", await readFile(path.join(root, "assets/js/social-feed.js"), "utf8")]
+    ];
+    await checkCopy(copySources);
 
     const required = [
         "assets/style.css",
@@ -100,7 +141,9 @@ async function main() {
         "assets/data/gallery.json",
         "assets/data/events.json",
         "assets/data/social-feed.json",
-        "serverless/social-feed.worker.js"
+        "serverless/social-feed.worker.js",
+        "og-image.png",
+        "EVIDENCE_TODO.md"
     ];
     for (const file of required) {
         if (!(await exists(file))) fail(`Missing required file: ${file}`);

@@ -10,7 +10,7 @@ const rootFiles = [
     "sitemap.xml",
     "profile.jpeg",
     "favicon.ico",
-    "placeholder.svg",
+    "og-image.png",
     "googlee154c5595e7e00af.html"
 ];
 

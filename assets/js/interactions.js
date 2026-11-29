@@ -41,6 +41,8 @@ function initTheme() {
         toggle.innerHTML = isBench ? moonIcon : sunIcon;
         toggle.setAttribute("aria-pressed", String(isBench));
         toggle.setAttribute("aria-label", isBench ? "Switch to dark laboratory theme" : "Switch to light bench theme");
+        const themeColor = document.getElementById("themeColor");
+        if (themeColor) themeColor.content = isBench ? "#eaf2f5" : "#070d14";
     }
 
     apply(stored === "bench" ? "bench" : "dark");
@@ -197,11 +199,49 @@ function initReveal() {
     items.forEach((item) => observer.observe(item));
 }
 
+function initAchievementStory() {
+    const steps = Array.from(document.querySelectorAll("[data-achievement-step]"));
+    if (!steps.length) return;
+
+    const label = document.querySelector("[data-achievement-stage-label]");
+    const title = document.querySelector("[data-achievement-stage-title]");
+    const detail = document.querySelector("[data-achievement-stage-detail]");
+    const progress = document.querySelector("[data-achievement-progress] span");
+    let activeIndex = -1;
+
+    function activate(index) {
+        if (index === activeIndex) return;
+        activeIndex = index;
+        const step = steps[index];
+        steps.forEach((item, itemIndex) => item.classList.toggle("is-active", itemIndex === index));
+        if (label) label.textContent = step.dataset.label || "";
+        if (title) title.textContent = step.dataset.title || "";
+        if (detail) detail.textContent = step.dataset.detail || "";
+        if (progress) progress.style.width = `${((index + 1) / steps.length) * 100}%`;
+    }
+
+    if (window.matchMedia("(max-width: 900px)").matches || !("IntersectionObserver" in window)) {
+        steps.forEach((step) => step.classList.add("is-active"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) activate(steps.indexOf(visible[0].target));
+    }, { rootMargin: "-30% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] });
+
+    steps.forEach((step) => observer.observe(step));
+    activate(0);
+}
+
 function initProjectFilters() {
     const buttons = Array.from(document.querySelectorAll('.filter-bar[aria-label="Filter projects by category"] .filter-btn'));
     const cards = Array.from(document.querySelectorAll(".project-card"));
     const status = document.getElementById("filterStatus");
     if (!buttons.length || !cards.length) return;
+    if (status) status.textContent = `Showing all ${cards.length} projects`;
 
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -442,6 +482,7 @@ export function initCoreInteractions() {
     initScrollState();
     initTypedRole();
     initReveal();
+    initAchievementStory();
     initProjectFilters();
     initTabs();
     initHeroHighlights();

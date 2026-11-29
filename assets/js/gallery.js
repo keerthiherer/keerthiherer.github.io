@@ -44,7 +44,7 @@ function createCard(item) {
     if (item.placeholder) {
         const flag = document.createElement("span");
         flag.className = "placeholder-flag";
-        flag.textContent = "Illustrative placeholder";
+        flag.textContent = "Concept illustration";
         caption.appendChild(flag);
     }
 

@@ -1,5 +1,5 @@
 {
-  "_note": "No posts are bundled. Add only verified posts with real permalinks, captions and dates. This file is the graceful fallback when an API adapter is not configured or unavailable.",
+  "_note": "Add only verified posts with real permalinks, captions and dates. This file is the fallback when an official feed is unavailable.",
   "instagram": [],
   "linkedin": []
 }

@@ -1,6 +1,6 @@
 # Keerthibalan G — Engineering Portfolio V2
 
-Premium static portfolio for <https://keerthiherer.github.io/>. It preserves the existing engineering content while adding a component-based data layer, visual gallery, Singapore–India Hackathon milestone, social-feed adapters, interactive timeline, project modals and a refreshed visual system.
+Premium static portfolio for <https://keerthiherer.github.io/>. It preserves the existing engineering content while adding a component-based data layer, visual gallery, verified competition records, social-feed adapters, interactive timeline, project modals and a refreshed visual system.
 
 ## Structure
 
@@ -8,14 +8,16 @@ Premium static portfolio for <https://keerthiherer.github.io/>. It preserves the
 - `assets/style.css` — responsive ECE design system, gallery, event, feed, modal and footer styles
 - `assets/script.js` — ES module entrypoint that loads data and initialises components
 - `assets/js/` — reusable modules for interactions, gallery, event detail, social feed and modals
-- `assets/data/gallery.json` — gallery content, categories, image paths and placeholder flags
-- `assets/data/events.json` — editable Singapore–India Hackathon event record
+- `assets/data/gallery.json` — gallery content, categories, image paths and illustration flags
+- `assets/data/events.json` — verified Singapore–India Hackathon event record
 - `assets/data/social-feed.json` — feed endpoint configuration and profile URLs
 - `assets/data/social-fallback.json` — optional verified manual posts; empty by default
-- `assets/gallery/` — clearly labelled SVG placeholders, not fake event photographs
+- `assets/gallery/` — genuine repository screenshots and labelled concept illustrations
 - `serverless/social-feed.worker.js` — Cloudflare Worker adapter for official APIs
 - `scripts/verify.mjs`, `scripts/build.mjs` — dependency-free verification and static build
 - `profile.jpeg` — portrait used in the page and social metadata
+- `og-image.png` — generated social preview card
+- `EVIDENCE_TODO.md` — internal checklist for resume, certificates, photographs and API credentials
 - `robots.txt`, `sitemap.xml` — crawler metadata
 
 ## Local preview
@@ -36,20 +38,36 @@ npm run build
 npm run check
 ```
 
-`npm run verify` checks internal anchors, duplicate ids, JSON validity, gallery paths, event gallery categories and JavaScript syntax. `npm run build` writes a deployable `dist/` copy while preserving root-relative paths for GitHub Pages.
+`npm run verify` checks internal anchors, duplicate ids, JSON validity, gallery paths, event gallery categories, required assets, forbidden debug copy and JavaScript syntax. `npm run build` writes a deployable `dist/` copy while preserving root-relative paths for GitHub Pages.
 
 ## Gallery workflow
 
-1. Add real photographs to `assets/gallery/`.
+1. Add verified photographs or screenshots to `assets/gallery/`.
 2. Edit `assets/data/gallery.json` with the real `src`, `alt`, `category`, `description` and `aspect`.
 3. Set `placeholder` to `false` for verified images.
 4. Re-run `npm run verify`.
 
-Only `profile.jpeg` is currently a real photograph. All other gallery artwork is explicitly labelled as an illustrative placeholder.
+Genuine GitHub README screenshots are used for `jarvisai`, the Scouts app and the Scouts SQL tool. Other non-portrait items are concept illustrations, not event photography.
 
-## Singapore–India Hackathon record
+## Verified records
 
-Edit `assets/data/events.json` when verified details are available. The current record states finalist-from-India status, Rajalakshmi Engineering College Chennai representation, 15–17 November 2026 at SMU Singapore, and the announced organisers and partner. Challenge title, problem statement, team name and outcome beyond finalist status are intentionally left unset.
+### Smart India Hackathon 2025
+
+`SIH25266`, Hardware, MoA&FW / DoA&FW (Crops). Official result: team Mindsmiths, Rajalakshmi Engineering College, Winner, ₹1,50,000, with IIT Roorkee as nodal centre.
+
+- <https://www.sih.gov.in/sih2025/sih2025-grand-finale-result>
+
+### Singapore–India Hackathon 2026
+
+Fourth edition, 15–17 November 2026 at Singapore Management University. Team Meraki, including Keerthibalan, was International Runner-Up in the Sustainability and Climate Action track.
+
+- <https://news.smu.edu.sg/news/2026/11/18/singapore-india-hackathon-2026-names-four-winning-ideas-better-future>
+
+### Publication
+
+`Real-Time College Bus Tracking and Student  Attendance Management Using (LoRa) and IoT  Technologies`, 14 March 2025, DOI `10.5281/zenodo.20783889`. IEEE indexing is not asserted.
+
+- <https://doi.org/10.5281/zenodo.20783889>
 
 ## Social feed integration
 
@@ -87,4 +105,4 @@ GitHub Pages serves the repository root directly. Keep generated `dist/` out of 
 
 ## Content notes
 
-Publication titles/dates, patent identifiers, award details, hackathon challenge details and social posts are intentionally omitted until verified. No resume file exists in this repository, so no download-resume link is shown.
+No resume PDF, patent number, granted-patent claim, iTNT certificate, hackathon photographs or official IEEE indexing record are present in this repository. The Resume CTA requests the file by email. See `EVIDENCE_TODO.md` for the exact items needed before adding stronger claims.

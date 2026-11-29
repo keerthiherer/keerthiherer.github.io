@@ -64,6 +64,7 @@ export function initEvent(data) {
     }
 
     const button = document.getElementById("eventDetailsButton");
+    if (button) button.hidden = false;
     button?.addEventListener("click", () => {
         const intro = document.createElement("p");
         intro.textContent = event.collaboration;
@@ -73,6 +74,7 @@ export function initEvent(data) {
         const details = detailList([
             ["Milestone", event.title],
             ["Result", event.result],
+            ["Team", event.team],
             ["Institution", event.college],
             ["Dates", event.dates],
             ["Venue", event.venue],
@@ -93,17 +95,29 @@ export function initEvent(data) {
         const note = document.createElement("p");
         note.textContent = event.challenge || event.challengeNote;
 
+        const nodes = [intro, heading, details, trackHeading, tracks, note];
+        if (event.sourceUrl) {
+            const sourceLink = document.createElement("a");
+            sourceLink.className = "btn btn-outline";
+            sourceLink.href = event.sourceUrl;
+            sourceLink.target = "_blank";
+            sourceLink.rel = "noopener noreferrer";
+            sourceLink.textContent = "Official source ↗";
+            nodes.push(sourceLink);
+        }
+
         const galleryLink = document.createElement("a");
         galleryLink.className = "btn btn-outline";
         galleryLink.href = "#gallery";
         galleryLink.textContent = "Open the gallery";
         galleryLink.addEventListener("click", () => document.getElementById("contentModal")?.close());
+        nodes.push(galleryLink);
 
         openContentModal({
             eyebrow: "Global milestone",
             title: event.title,
             meta: `${event.result} · ${event.dates}`,
-            nodes: [intro, heading, details, trackHeading, tracks, note, galleryLink]
+            nodes
         });
     });
 }

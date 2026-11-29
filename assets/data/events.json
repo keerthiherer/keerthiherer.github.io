@@ -2,7 +2,8 @@
   "singaporeIndiaHackathon": {
     "eyebrow": "International innovation & global collaboration",
     "title": "4th Edition — Singapore–India Hackathon 2026",
-    "result": "Finalist from India",
+    "result": "International Runner-Up — Sustainability and Climate Action track",
+    "team": "Team Meraki",
     "college": "Rajalakshmi Engineering College, Chennai",
     "dates": "15–17 November 2026",
     "venue": "Singapore Management University (SMU), Singapore",
@@ -12,15 +13,16 @@
       "India's Ministry of Education Innovation Cell"
     ],
     "partner": "In collaboration with TiE Singapore",
-    "collaboration": "An international forum connecting Indian and Singapore student innovators around industry and societal challenges across multiple innovation tracks.",
+    "collaboration": "A 36-hour mixed-country hackathon where 20 teams and 120 students from Singapore and India built and pitched solutions to real-world challenges set by Singtel, Income Insurance, METI and raiSE.",
     "themes": [
+      "Build a Better Future",
+      "Sustainability and Climate Action",
       "International collaboration",
-      "Industry challenges",
-      "Societal innovation",
-      "Multiple innovation tracks"
+      "Industry challenges"
     ],
-    "challenge": null,
-    "challengeNote": "Challenge title, problem statement, team name and outcome beyond finalist status have not been supplied. Edit this value in assets/data/events.json when verified.",
+    "challenge": "METI challenged teams to help Indian smallholder farmers improve the quality, consistency and reliability of their produce for larger buyers, including Singapore importers.",
+    "challengeNote": "SMU Newsroom records Team Meraki, including Keerthibalan from Rajalakshmi Engineering College, as runner-up in the Sustainability and Climate Action track.",
+    "sourceUrl": "https://news.smu.edu.sg/news/2026/11/18/singapore-india-hackathon-2026-names-four-winning-ideas-better-future",
     "galleryCategory": "Singapore–India Hackathon"
   }
 }

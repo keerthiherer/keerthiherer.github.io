@@ -7,7 +7,8 @@
     "Hackathons & Competitions",
     "Singapore–India Hackathon",
     "Startup & Melouz",
-    "Research & Engineering"
+    "Research & Engineering",
+    "Additional & Archived Projects"
   ],
   "items": [
     {
@@ -16,7 +17,7 @@
       "category": "Hardware & Electronics",
       "description": "Illustrative visual for hands-on sensing, signal conditioning and microcontroller bring-up.",
       "src": "assets/gallery/hardware-electronics.svg",
-      "alt": "Illustrative placeholder for Hardware & Electronics; replace with a real bench photograph.",
+      "alt": "Illustration representing embedded sensor and signal-conditioning work.",
       "aspect": "landscape",
       "placeholder": true
     },
@@ -26,7 +27,7 @@
       "category": "Hardware & Electronics",
       "description": "Power, sensing, conditioning, compute and telemetry treated as one hardware system.",
       "src": "assets/gallery/hardware-electronics.svg",
-      "alt": "Illustrative placeholder for hardware signal-chain work.",
+      "alt": "Illustration representing a hardware signal chain.",
       "aspect": "square",
       "placeholder": true
     },
@@ -34,9 +35,9 @@
       "id": "pcb-01",
       "title": "Layout Study",
       "category": "PCB Design & Prototyping",
-      "description": "Schematic-to-layout workflow visual; no specific board or project is claimed.",
+      "description": "Schematic-to-layout workflow visual; no specific board is claimed.",
       "src": "assets/gallery/pcb-prototyping.svg",
-      "alt": "Illustrative placeholder for PCB Design & Prototyping.",
+      "alt": "Illustration representing PCB design and prototyping.",
       "aspect": "portrait",
       "placeholder": true
     },
@@ -46,29 +47,29 @@
       "category": "PCB Design & Prototyping",
       "description": "A neutral visual for bring-up, measurement and iteration.",
       "src": "assets/gallery/pcb-prototyping.svg",
-      "alt": "Illustrative placeholder for prototype iteration.",
+      "alt": "Illustration representing prototype iteration.",
       "aspect": "landscape",
       "placeholder": true
     },
     {
       "id": "ai-01",
-      "title": "Edge Inference Map",
+      "title": "jarvisai Runtime Screenshot",
       "category": "AI & Machine Learning",
-      "description": "Hardware-aware model development across constrained target devices.",
-      "src": "assets/gallery/ai-ml.svg",
-      "alt": "Illustrative placeholder for AI & Machine Learning work.",
+      "description": "README screenshot from the owner's MIT-licensed jarvisai repository.",
+      "src": "assets/gallery/jarvisai-console.jpg",
+      "alt": "Screenshot from the jarvisai GitHub repository README showing the project running.",
       "aspect": "landscape",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "ai-02",
-      "title": "Model-to-Device Pipeline",
+      "title": "jarvisai Build Screenshot",
       "category": "AI & Machine Learning",
-      "description": "Dataset, training, optimisation and deployment planning shown as a pipeline.",
-      "src": "assets/gallery/ai-ml.svg",
-      "alt": "Illustrative placeholder for the model-to-device pipeline.",
-      "aspect": "portrait",
-      "placeholder": true
+      "description": "README screenshot from the owner's MIT-licensed jarvisai repository.",
+      "src": "assets/gallery/jarvisai-runtime.jpg",
+      "alt": "Screenshot from the jarvisai GitHub repository README showing coding and execution output.",
+      "aspect": "landscape",
+      "placeholder": false
     },
     {
       "id": "rob-01",
@@ -76,7 +77,7 @@
       "category": "Robotics & Embedded Systems",
       "description": "Navigation, sensing and actuation concepts explored at system level.",
       "src": "assets/gallery/robotics-embedded.svg",
-      "alt": "Illustrative placeholder for Robotics & Embedded Systems.",
+      "alt": "Illustration representing robotics and embedded systems.",
       "aspect": "square",
       "placeholder": true
     },
@@ -86,7 +87,7 @@
       "category": "Robotics & Embedded Systems",
       "description": "Embedded control, telemetry and actuator integration visual.",
       "src": "assets/gallery/robotics-embedded.svg",
-      "alt": "Illustrative placeholder for embedded control work.",
+      "alt": "Illustration representing an embedded control loop.",
       "aspect": "landscape",
       "placeholder": true
     },
@@ -96,7 +97,7 @@
       "category": "Hackathons & Competitions",
       "description": "Neutral visual for competition development and rapid prototyping.",
       "src": "assets/gallery/hackathons.svg",
-      "alt": "Illustrative placeholder for Hackathons & Competitions.",
+      "alt": "Illustration representing hackathon development work.",
       "aspect": "landscape",
       "placeholder": true
     },
@@ -104,9 +105,9 @@
       "id": "hack-02",
       "title": "Demo Day Board",
       "category": "Hackathons & Competitions",
-      "description": "A generic presentation board visual; no award or ranking is implied.",
+      "description": "A presentation-board visual for competition demos.",
       "src": "assets/gallery/hackathons.svg",
-      "alt": "Illustrative placeholder for a hackathon demo board.",
+      "alt": "Illustration representing a hackathon demo board.",
       "aspect": "portrait",
       "placeholder": true
     },
@@ -114,19 +115,19 @@
       "id": "sih-01",
       "title": "Singapore–India Collaboration",
       "category": "Singapore–India Hackathon",
-      "description": "Illustrative skyline and route motif for the 4th Edition event at SMU.",
+      "description": "Illustrative skyline and route motif for the fourth edition at SMU.",
       "src": "assets/gallery/singapore-india.svg",
-      "alt": "Illustrative placeholder for the Singapore–India Hackathon 2026.",
+      "alt": "Illustration representing the Singapore–India Hackathon 2026.",
       "aspect": "landscape",
       "placeholder": true
     },
     {
       "id": "sih-02",
-      "title": "Finalist Milestone",
+      "title": "Runner-Up Milestone",
       "category": "Singapore–India Hackathon",
-      "description": "Neutral badge visual for finalist-from-India status; no rank or prize is claimed.",
+      "description": "Badge visual for the verified international runner-up result.",
       "src": "assets/gallery/singapore-india.svg",
-      "alt": "Illustrative placeholder for the Singapore–India Hackathon finalist milestone.",
+      "alt": "Illustration representing the Singapore–India Hackathon runner-up milestone.",
       "aspect": "square",
       "placeholder": true
     },
@@ -136,7 +137,7 @@
       "category": "Startup & Melouz",
       "description": "Audio hardware and embedded intelligence shown as a product-system visual.",
       "src": "assets/gallery/startup-melouz.svg",
-      "alt": "Illustrative placeholder for Melouz hardware R&D.",
+      "alt": "Illustration representing Melouz hardware research and development.",
       "aspect": "portrait",
       "placeholder": true
     },
@@ -146,7 +147,7 @@
       "category": "Startup & Melouz",
       "description": "Hybrid driver, hardware EQ and DAC exploration; no launch claim.",
       "src": "assets/gallery/startup-melouz.svg",
-      "alt": "Illustrative placeholder for acoustic prototype work.",
+      "alt": "Illustration representing acoustic prototype research.",
       "aspect": "landscape",
       "placeholder": true
     },
@@ -156,7 +157,7 @@
       "category": "Research & Engineering",
       "description": "A visual index for CAD reasoning, DFX analysis and numerical validation.",
       "src": "assets/gallery/research-engineering.svg",
-      "alt": "Illustrative placeholder for Research & Engineering.",
+      "alt": "Illustration representing engineering research.",
       "aspect": "square",
       "placeholder": true
     },
@@ -164,10 +165,70 @@
       "id": "research-02",
       "title": "Portrait",
       "category": "Research & Engineering",
-      "description": "Portrait of Keerthibalan G used as the only real photograph currently in the repository.",
+      "description": "Owner-hosted profile photograph.",
       "src": "profile.jpeg",
       "alt": "Portrait of Keerthibalan G.",
       "aspect": "portrait",
+      "placeholder": false
+    },
+    {
+      "id": "archive-01",
+      "title": "Scouts & Guides App",
+      "category": "Additional & Archived Projects",
+      "description": "Home-screen screenshot from the owner's MIT-licensed Scouts-and-Guides repository.",
+      "src": "assets/gallery/scouts-home.png",
+      "alt": "Screenshot of the Scouts and Guides app home screen.",
+      "aspect": "portrait",
+      "placeholder": false
+    },
+    {
+      "id": "archive-02",
+      "title": "Scouts & Guides Resources",
+      "category": "Additional & Archived Projects",
+      "description": "Resource-screen screenshot from the owner's MIT-licensed Scouts-and-Guides repository.",
+      "src": "assets/gallery/scouts-resources.png",
+      "alt": "Screenshot of the Scouts and Guides app resource screen.",
+      "aspect": "portrait",
+      "placeholder": false
+    },
+    {
+      "id": "archive-03",
+      "title": "Scouts SQL Tool",
+      "category": "Additional & Archived Projects",
+      "description": "GUI screenshot from the owner's MIT-licensed scout-and-guides-data-entry-sql repository.",
+      "src": "assets/gallery/scouts-sql-gui-1.png",
+      "alt": "Screenshot of the Scouts data-entry SQL desktop tool.",
+      "aspect": "landscape",
+      "placeholder": false
+    },
+    {
+      "id": "archive-04",
+      "title": "Scouts Database Schema",
+      "category": "Additional & Archived Projects",
+      "description": "README screenshot from the owner's MIT-licensed Scouts-and-Guides repository.",
+      "src": "assets/gallery/scouts-schema.png",
+      "alt": "Screenshot showing the Scouts and Guides database schema.",
+      "aspect": "landscape",
+      "placeholder": false
+    },
+    {
+      "id": "archive-05",
+      "title": "Scouts SQL GUI — Records",
+      "category": "Additional & Archived Projects",
+      "description": "GUI screenshot from the owner's MIT-licensed scout-and-guides-data-entry-sql repository.",
+      "src": "assets/gallery/scouts-sql-gui-2.png",
+      "alt": "Screenshot of the Scouts data-entry SQL desktop tool showing records.",
+      "aspect": "landscape",
+      "placeholder": false
+    },
+    {
+      "id": "archive-06",
+      "title": "Scouts SQL GUI — Queries",
+      "category": "Additional & Archived Projects",
+      "description": "GUI screenshot from the owner's MIT-licensed scout-and-guides-data-entry-sql repository.",
+      "src": "assets/gallery/scouts-sql-gui-3.png",
+      "alt": "Screenshot of the Scouts data-entry SQL desktop tool showing query output.",
+      "aspect": "landscape",
       "placeholder": false
     }
   ]
